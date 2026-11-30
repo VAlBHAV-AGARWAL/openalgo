@@ -1,0 +1,272 @@
+/* =============================================================================
+   OpenAlgo Design 2.0 - TOKEN LIBRARY  (SINGLE SOURCE OF TRUTH)
+   -----------------------------------------------------------------------------
+   RULE: a component may ONLY consume these tokens. No literal colours, font
+   names/sizes, spacing, radii, shadows, motion or z-index inside a component.
+   If a value is missing here, ADD A TOKEN - do not inline it.
+   See RULES.md.
+   ============================================================================= */
+
+/* ---- Fonts (loaded locally, no CDN fallback) ----------------------------- */
+@font-face { font-family: "Satoshi"; src: url("./fonts/satoshi-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("./fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("./fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("./fonts/clash-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("./fonts/clash-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Clash Display"; src: url("./fonts/clash-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jbmono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jbmono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("./fonts/jbmono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* General Sans - clean neutral grotesk for headings (replaces Clash Display) */
+@font-face { font-family: "General Sans"; src: url("./fonts/gsans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("./fonts/gsans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  /* ============ TYPOGRAPHY ============ */
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "General Sans", "Satoshi", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-2xs: 10.5px;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-none: 1;
+  --lh-tight: 1.2;
+  --lh-snug: 1.35;
+  --lh-normal: 1.5;
+
+  --ls-tight: -0.01em;
+  --ls-normal: 0;
+  --ls-wide: 0.05em;
+  --ls-wider: 0.08em;
+
+  /* ============ SPACING (4px base) ============ */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ============ COMPONENT SIZES ============ */
+  --size-control: 32px;
+  --size-control-sm: 28px;
+  --size-nav-row: 36px;
+  --size-nav-tile: 26px;
+  --size-tile-lg: 34px;
+  --size-tile-logo: 28px;
+  --size-avatar: 32px;
+  --size-badge: 24px;
+  --size-badge-sm: 18px;
+  --size-badge-lg: 30px;
+  --size-badge-dot: 6px;
+  --size-sidebar: 244px;
+  --size-topbar: 48px;
+  --size-table-row: 46px;
+  --size-table-head: 40px;
+  --size-progress: 8px;
+  --size-icon-xs: 12px;
+  --size-icon-sm: 14px;
+  --size-icon: 16px;
+  --size-page: 1200px;
+  --size-tip-max: 220px;
+  --size-toast: 360px;
+  --size-tip-arrow: 10px;
+  --size-menu-min: 190px;
+  --size-menu-max: 260px;
+  --size-subnav: 210px;
+  --size-switch-w: 38px;
+  --size-switch-h: 22px;
+  --size-switch-knob: 18px;
+
+  /* log viewport columns (character widths) */
+  --log-col-time: 7ch;
+  --log-col-level: 12ch;
+
+  /* ============ RADII ============ */
+  --radius-xs: 6px;
+  --radius-sm: 7px;
+  --radius-md: 8px;
+  --radius-lg: 9px;
+  --radius-xl: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* ============ BORDERS / STROKES ============ */
+  --bw-hairline: 1px;
+  --bw-thick: 2px;
+  --icon-stroke: 1.75;
+  --icon-stroke-sm: 1.7;
+  --icon-stroke-logo: 2.4;
+
+  /* ============ MOTION ============ */
+  --dur-fast: 80ms;
+  --dur-base: 120ms;
+  --dur-slow: 150ms;
+  --dur-lift: 200ms;
+  --dur-pulse: 2000ms;
+  --dur-toast: 4000ms;
+  --dur-toast-in: 220ms;
+  --dur-toast-out: 160ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* depth / shift (so components never hardcode px movement) */
+  --edge-off: 0;
+  --edge-rest: 2px;
+  --edge-hover: 3px;
+  --shift-lift: -2px;
+  --shift-hover: -1px;
+  --shift-press: 1px;
+
+  /* ============ Z-INDEX ============ */
+  --z-base: 0;
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+
+  /* ============ OPACITY ============ */
+  --op-muted: 0.65;
+  --op-soft: 0.9;
+  --op-pulse: 0.35;
+  --op-ghost: 0.32;
+
+  /* ============ SCROLLBAR ============ */
+  --scrollbar-size: 10px;
+  --scrollbar-thumb: rgba(113, 122, 143, 0.42);
+  --scrollbar-thumb-hover: rgba(113, 122, 143, 0.62);
+  --scrollbar-track: transparent;
+
+  /* ============ COLOR - RAW NEUTRALS ============ */
+  --white: #ffffff;
+  --black: #0b0b0c;
+
+  /* ============ COLOR - SEMANTIC SURFACES (LIGHT) ============ */
+  --canvas: #f3f3f4;
+  --panel: #ffffff;
+  --card: rgba(0, 0, 0, 0.018);
+  --well: #ffffff;
+  --control: #f4f4f5;
+  --menu: #ffffff;
+  --fg: #0b0b0c;
+  --fg-dim: #3f3f46;
+  --fg-faint: #71717a;
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --accent: #0b0b0c;
+  --accent-fg: #ffffff;
+  --hover: rgba(0, 0, 0, 0.045);
+  --depth: rgba(0, 0, 0, 0.12);
+  --hi: rgba(255, 255, 255, 0.7);
+  --topbar-bg: color-mix(in srgb, var(--canvas) 82%, transparent);
+
+  /* ============ COLOR - DATA / SEMANTIC (LIGHT) ============ */
+  --pos: oklch(0.5 0.15 150);
+  --neg: oklch(0.53 0.2 25);
+  --warn: oklch(0.52 0.12 70);
+  --info: oklch(0.5 0.17 255);
+  --pos-bg: color-mix(in srgb, var(--pos) 11%, transparent);
+  --pos-bd: color-mix(in srgb, var(--pos) 30%, transparent);
+  --neg-bg: color-mix(in srgb, var(--neg) 11%, transparent);
+  --neg-bd: color-mix(in srgb, var(--neg) 30%, transparent);
+  --warn-bg: color-mix(in srgb, var(--warn) 12%, transparent);
+  --warn-bd: color-mix(in srgb, var(--warn) 32%, transparent);
+  --info-bg: color-mix(in srgb, var(--info) 11%, transparent);
+  --info-bd: color-mix(in srgb, var(--info) 30%, transparent);
+
+  /* ============ COLOR - CATEGORICAL SERIES (CHARTS) ============ */
+  --series-1: oklch(0.55 0.16 255);
+  --series-2: oklch(0.6 0.14 190);
+  --series-3: oklch(0.55 0.16 300);
+  --series-4: oklch(0.62 0.14 70);
+  --series-5: oklch(0.58 0.17 20);
+  --series-6: oklch(0.6 0.03 260);
+
+  /* ============ DATA COLORMAPS (for legends / heatmap keys) ============ */
+  --map-diverging: linear-gradient(90deg, var(--neg), var(--well), var(--pos));
+  --map-sequential: linear-gradient(90deg, transparent, var(--info));
+
+  /* ============ ELEVATION / TEXTURE (LIGHT) ============ */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-lift: 0 10px 28px -10px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-btn-inset: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-inset-hi: inset 0 1px 0 var(--hi);
+  --grain-opacity: 0.02;
+  --sheen: radial-gradient(1100px 520px at 18% -12%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(900px 460px at 100% -5%, rgba(0, 0, 0, 0.045), transparent 55%);
+}
+
+/* =============================================================================
+   DARK THEME OVERRIDES - only colour/elevation tokens change.
+   ============================================================================= */
+.dark {
+  --canvas: #08080a;
+  --panel: #111113;
+  --card: rgba(255, 255, 255, 0.045);
+  --well: #141416;
+  --control: rgba(255, 255, 255, 0.035);
+  --menu: #1a1a1d;
+  --fg: #f4f4f5;
+  --fg-dim: #b4b4bd;
+  --fg-faint: #9aa0a9;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #fafafa;
+  --accent-fg: #0b0b0c;
+  --hover: rgba(255, 255, 255, 0.05);
+  --depth: rgba(255, 255, 255, 0.06);
+  --hi: rgba(255, 255, 255, 0.07);
+  --topbar-bg: color-mix(in srgb, var(--canvas) 72%, transparent);
+
+  --pos: oklch(0.8 0.16 152);
+  --neg: oklch(0.72 0.19 22);
+  --warn: oklch(0.84 0.15 85);
+  --info: oklch(0.75 0.14 250);
+  --pos-bg: color-mix(in srgb, var(--pos) 16%, transparent);
+  --pos-bd: color-mix(in srgb, var(--pos) 34%, transparent);
+  --neg-bg: color-mix(in srgb, var(--neg) 16%, transparent);
+  --neg-bd: color-mix(in srgb, var(--neg) 34%, transparent);
+  --warn-bg: color-mix(in srgb, var(--warn) 16%, transparent);
+  --warn-bd: color-mix(in srgb, var(--warn) 34%, transparent);
+  --info-bg: color-mix(in srgb, var(--info) 16%, transparent);
+  --info-bd: color-mix(in srgb, var(--info) 34%, transparent);
+
+  --series-1: oklch(0.74 0.13 255);
+  --series-2: oklch(0.78 0.12 190);
+  --series-3: oklch(0.75 0.13 300);
+  --series-4: oklch(0.8 0.13 70);
+  --series-5: oklch(0.74 0.16 20);
+  --series-6: oklch(0.72 0.03 260);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 18px 44px -14px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-inset-hi: inset 0 1px 0 var(--hi);
+  --grain-opacity: 0.02;
+  --sheen: radial-gradient(1100px 520px at 18% -12%, rgba(255, 255, 255, 0.06), transparent 60%),
+    radial-gradient(900px 460px at 100% -5%, rgba(255, 255, 255, 0.03), transparent 55%);
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Logs · OpenAlgo Design 2.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="logs" data-crumb="Live Logs">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+    <div class="app">
+      <aside class="sidebar" id="oa-sidebar"></aside>
+      <div class="main">
+        <header class="topbar" id="oa-topbar"></header>
+        <main class="page">
+          <div class="page-inner">
+            <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+              <div>
+                <h1 class="page-title">Live Logs</h1>
+                <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">Streaming activity from your broker session and strategy host</p>
+              </div>
+              <div class="row">
+                <span class="badge badge-pos"><span class="dot pulse"></span>Streaming</span>
+                <button class="btn"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-file-text"/></svg>Download</button>
+              </div>
+            </div>
+
+            <section class="card">
+              <div class="row" style="padding:var(--space-2) var(--space-3) var(--space-3);flex-wrap:wrap">
+                <div class="segmented">
+                  <button class="seg is-on">All</button>
+                  <button class="seg">Info</button>
+                  <button class="seg">Success</button>
+                  <button class="seg">Warning</button>
+                  <button class="seg">Error</button>
+                </div>
+                <label class="search" style="width:240px;margin-left:auto">
+                  <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-search"/></svg>
+                  <input type="search" placeholder="Filter text" aria-label="Filter log text" />
+                </label>
+                <button class="btn btn-sm">Auto-scroll on</button>
+              </div>
+              <div class="well" style="padding:var(--space-2);background:color-mix(in srgb, var(--canvas) 60%, var(--well))">
+                <div class="logline log-line-info"><span class="t">10:42:18</span><span class="lvl">info</span><span>Order accepted · NIFTY28NOV24500CE · id=OA-99341</span></div>
+                <div class="logline log-line-success"><span class="t">10:42:19</span><span class="lvl">success</span><span>Fill confirmed at 128.40 · qty 75 · latency 42ms</span></div>
+                <div class="logline log-line-info"><span class="t">10:39:02</span><span class="lvl">info</span><span>Order accepted · BANKNIFTY28NOV52000PE · id=OA-99338</span></div>
+                <div class="logline log-line-warn"><span class="t">10:38:55</span><span class="lvl">warn</span><span>Depth thin on BANKNIFTY 52000 PE · widening tolerance to 3 ticks</span></div>
+                <div class="logline log-line-success"><span class="t">10:31:44</span><span class="lvl">success</span><span>Position opened · RELIANCE 120 @ 2845.60</span></div>
+                <div class="logline log-line-error"><span class="t">10:28:12</span><span class="lvl">error</span><span>Order rejected · TATAMOTORS · margin shortfall ₹4,120</span></div>
+                <div class="logline log-line-warn"><span class="t">10:28:10</span><span class="lvl">warn</span><span>SL-M pending · TATAMOTORS · trigger 966.00</span></div>
+                <div class="logline log-line-info"><span class="t">10:21:57</span><span class="lvl">info</span><span>Order routed to broker · INFY · MARKET</span></div>
+                <div class="logline log-line-error"><span class="t">10:21:58</span><span class="lvl">error</span><span>Broker error · INFY · "price band exceeded"</span></div>
+                <div class="logline log-line-success"><span class="t">10:15:03</span><span class="lvl">success</span><span>Master contract ready · 114,204 symbols loaded</span></div>
+                <div class="logline log-line-info"><span class="t">09:15:00</span><span class="lvl">info</span><span>WebSocket connected · NSE · depth 5</span></div>
+                <div class="logline log-line-info"><span class="t">09:14:58</span><span class="lvl">info</span><span>Session restored for user mahiru · broker Zerodha</span></div>
+              </div>
+              <div class="between" style="padding:var(--space-3)">
+                <span class="muted" style="font-size:var(--text-xs)">12 entries · 1 error · 2 warnings</span>
+                <div class="row"><span class="badge badge-info">INFO</span><span class="badge badge-pos">SUCCESS</span><span class="badge badge-warn">WARN</span><span class="badge badge-neg">ERROR</span></div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>

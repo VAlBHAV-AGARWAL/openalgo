@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · OpenAlgo Design 2.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="settings" data-crumb="Settings">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+    <div class="app">
+      <aside class="sidebar" id="oa-sidebar"></aside>
+      <div class="main">
+        <header class="topbar" id="oa-topbar"></header>
+        <main class="page">
+          <div class="page-inner">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">Instance configuration and access control</p>
+            </div>
+
+            <div class="settings-workspace">
+              <!-- grouped, nested settings rail (as in the reference image) -->
+              <aside class="subnav" aria-label="Settings sections">
+                <a class="subnav-item active" href="#application-details">
+                  <span class="tile"><svg class="oi"><use href="#i-settings"/></svg></span>General
+                </a>
+                <div class="subnav-children">
+                  <a class="subnav-link active" href="#application-details">Application details</a>
+                  <a class="subnav-link" href="#access">Access</a>
+                  <a class="subnav-link" href="#danger">Danger zone</a>
+                </div>
+                <a class="subnav-item" href="#domains"><span class="tile"><svg class="oi"><use href="#i-globe"/></svg></span>Domains</a>
+                <a class="subnav-item" href="#env"><span class="tile"><svg class="oi"><use href="#i-git-branch"/></svg></span>Environment Variables</a>
+                <a class="subnav-item" href="#storage"><span class="tile"><svg class="oi"><use href="#i-box"/></svg></span>Persistent Storage</a>
+                <a class="subnav-item" href="#advanced"><span class="tile"><svg class="oi"><use href="#i-layout-grid"/></svg></span>Advanced</a>
+              </aside>
+
+              <!-- content -->
+              <div class="stack-3">
+                <section class="card" id="application-details">
+                  <div class="card-header">
+                    <div>
+                      <div class="card-title">Application details</div>
+                      <div class="card-sub">Core identity of this OpenAlgo instance.</div>
+                    </div>
+                    <div class="card-actions"><button class="btn btn-primary">Save changes</button></div>
+                  </div>
+                  <div class="well">
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      <div class="stack-2">
+                        <label class="stat-label" for="inst-name">Instance name</label>
+                        <input class="input" id="inst-name" value="OpenAlgo Production" />
+                      </div>
+                      <div class="stack-2">
+                        <label class="stat-label" for="base-url">Base URL</label>
+                        <input class="input" id="base-url" value="http://127.0.0.1:5000" />
+                      </div>
+                      <div class="stack-2">
+                        <label class="stat-label" for="tz">Timezone</label>
+                        <button class="select-trigger" id="tz" style="width:100%">Asia / Kolkata <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-chevron-right"/></svg></button>
+                      </div>
+                      <div class="stack-2">
+                        <span class="stat-label">Mode</span>
+                        <div class="row" style="height:var(--size-control)">
+                          <span class="badge badge-pos"><span class="dot"></span>Live</span>
+                          <span class="muted" style="font-size:var(--text-xs)">Switch from the top bar</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card" id="access">
+                  <div class="card-header">
+                    <div>
+                      <div class="card-title">Access</div>
+                      <div class="card-sub">Who can sign in and how.</div>
+                    </div>
+                    <div class="card-actions"><button class="btn">Add member</button></div>
+                  </div>
+                  <div class="well" style="padding:0">
+                    <table class="tbl">
+                      <thead><tr><th>Method</th><th>Status</th><th class="right">Action</th></tr></thead>
+                      <tbody>
+                        <tr><td class="sym">Password login</td><td><span class="badge badge-pos"><span class="dot"></span>Enabled</span></td><td class="right"><button class="btn btn-sm btn-ghost">Configure</button></td></tr>
+                        <tr><td class="sym">Two-factor (TOTP)</td><td><span class="badge badge-warn"><span class="dot"></span>Off</span></td><td class="right"><button class="btn btn-sm">Enable</button></td></tr>
+                        <tr><td class="sym">Device sign-in</td><td><span class="badge badge-info"><span class="dot pulse"></span>Pending</span></td><td class="right"><button class="btn btn-sm btn-ghost">Review</button></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="card" id="danger">
+                  <div class="card-header">
+                    <div>
+                      <div class="card-title" style="color:var(--neg)">Danger zone</div>
+                      <div class="card-sub">Irreversible actions. Proceed carefully.</div>
+                    </div>
+                  </div>
+                  <div class="well between">
+                    <div>
+                      <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Reset instance</div>
+                      <div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Clears sandbox data and local caches. Live positions are not touched.</div>
+                    </div>
+                    <button class="btn" style="color:var(--neg);border-color:var(--neg-bd)">Reset instance</button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>
