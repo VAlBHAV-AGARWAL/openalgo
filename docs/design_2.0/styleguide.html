@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Style Guide · OpenAlgo Design 2.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="styleguide" data-crumb="Style Guide">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+    <div class="app">
+      <aside class="sidebar" id="oa-sidebar"></aside>
+      <div class="main">
+        <header class="topbar" id="oa-topbar"></header>
+        <main class="page">
+          <div class="sg-grid">
+            <div class="sg-span">
+              <h1 class="page-title">Design System 2.0</h1>
+              <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">Tokens are the single source of truth. Components consume tokens only — no raw values. Layouts pack tightly (no dead space) and reflow by available width.</p>
+            </div>
+
+            <!-- SURFACES -->
+            <section class="card sg-span"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4)"><span class="card-title">Surfaces &amp; text</span><span class="muted" style="font-size:var(--text-xs)">chrome stays monochrome</span></div>
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--canvas);border:var(--bw-hairline) solid var(--line)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Canvas</div><div class="mono muted" style="font-size:var(--text-2xs)">--canvas</div></div></div>
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--panel);border:var(--bw-hairline) solid var(--line)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Panel</div><div class="mono muted" style="font-size:var(--text-2xs)">--panel</div></div></div>
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--well);border:var(--bw-hairline) solid var(--line)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Well</div><div class="mono muted" style="font-size:var(--text-2xs)">--well</div></div></div>
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--control);border:var(--bw-hairline) solid var(--line)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Control</div><div class="mono muted" style="font-size:var(--text-2xs)">--control</div></div></div>
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--fg)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Foreground</div><div class="mono muted" style="font-size:var(--text-2xs)">--fg</div></div></div>
+                <div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--accent)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Accent</div><div class="mono muted" style="font-size:var(--text-2xs)">--accent</div></div></div>
+              </div>
+            </div></section>
+
+            <!-- SEMANTIC -->
+            <section class="card sg-span"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4)"><span class="card-title">Semantic data colours</span><span class="muted" style="font-size:var(--text-xs)">meaning, not chrome</span></div>
+              <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="stack-2" style="gap:var(--space-2)"><div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--pos)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Positive</div><div class="mono muted" style="font-size:var(--text-2xs)">--pos</div></div></div><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>+12,480.50</span></div>
+                <div class="stack-2" style="gap:var(--space-2)"><div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--neg)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Negative</div><div class="mono muted" style="font-size:var(--text-2xs)">--neg</div></div></div><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>-3,215.00</span></div>
+                <div class="stack-2" style="gap:var(--space-2)"><div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--warn)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Warning</div><div class="mono muted" style="font-size:var(--text-2xs)">--warn</div></div></div><span class="badge badge-warn"><span class="dot pulse"></span>Pending</span></div>
+                <div class="stack-2" style="gap:var(--space-2)"><div class="row" style="gap:var(--space-2-5)"><span style="width:var(--space-6);height:var(--space-6);border-radius:var(--radius-sm);background:var(--info)"></span><div><div style="font-size:var(--text-sm);font-weight:var(--fw-semibold)">Info</div><div class="mono muted" style="font-size:var(--text-2xs)">--info</div></div></div><span class="badge badge-info"><span class="dot pulse"></span>Open</span></div>
+              </div>
+            </div></section>
+
+            <!-- SERIES + MAPS -->
+            <section class="card sg-span"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4)"><span class="card-title">Categorical series &amp; colormaps</span><span class="muted" style="font-size:var(--text-xs)">charts / heatmaps</span></div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-1)"></span>
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-2)"></span>
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-3)"></span>
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-4)"></span>
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-5)"></span>
+                <span style="width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);background:var(--series-6)"></span>
+                <span class="mono muted" style="font-size:var(--text-2xs);margin-left:var(--space-1)">--series-1…6</span>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-2" style="margin-top:var(--space-4)">
+                <div><div style="height:var(--space-6);border-radius:var(--radius-sm);background-image:var(--map-diverging);border:var(--bw-hairline) solid var(--line)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1-5)">diverging · --map-diverging</div></div>
+                <div><div style="height:var(--space-6);border-radius:var(--radius-sm);background-image:var(--map-sequential);background-color:var(--control);border:var(--bw-hairline) solid var(--line)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1-5)">sequential · --map-sequential</div></div>
+              </div>
+            </div></section>
+
+            <!-- TYPOGRAPHY -->
+            <section class="card"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Typography</div>
+              <div class="stack-3">
+                <div class="between"><span class="page-title">General Sans 24</span><span class="mono muted" style="font-size:var(--text-2xs)">--text-2xl</span></div>
+                <div class="between"><span class="section-title">Satoshi 16</span><span class="mono muted" style="font-size:var(--text-2xs)">--text-lg</span></div>
+                <div class="between"><span style="font-size:var(--text-base)">Satoshi 13 body</span><span class="mono muted" style="font-size:var(--text-2xs)">--text-base</span></div>
+                <div class="between"><span class="num" style="font-size:var(--text-xl);font-weight:var(--fw-semibold)">24,312.85</span><span class="mono muted" style="font-size:var(--text-2xs)">--font-mono</span></div>
+                <div class="between"><span class="eyebrow">Eyebrow label</span><span class="mono muted" style="font-size:var(--text-2xs)">--text-2xs</span></div>
+              </div>
+            </div></section>
+
+            <!-- SPACING -->
+            <section class="card"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Spacing (4px base)</div>
+              <div class="stack-2">
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-1</span><span style="height:var(--space-2);width:var(--space-1);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-2</span><span style="height:var(--space-2);width:var(--space-2);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-3</span><span style="height:var(--space-2);width:var(--space-3);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-4</span><span style="height:var(--space-2);width:var(--space-4);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-6</span><span style="height:var(--space-2);width:var(--space-6);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+                <div class="row" style="gap:var(--space-3)"><span class="mono muted" style="width:var(--space-12);font-size:var(--text-2xs)">--space-8</span><span style="height:var(--space-2);width:var(--space-8);background:var(--fg);border-radius:var(--radius-xs)"></span></div>
+              </div>
+            </div></section>
+
+            <!-- RADII -->
+            <section class="card"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Radii</div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-3);align-items:flex-end">
+                <div style="text-align:center"><div style="width:var(--space-10);height:var(--space-10);background:var(--control);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-xs)"></div><div class="mono muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">xs</div></div>
+                <div style="text-align:center"><div style="width:var(--space-10);height:var(--space-10);background:var(--control);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-md)"></div><div class="mono muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">md</div></div>
+                <div style="text-align:center"><div style="width:var(--space-10);height:var(--space-10);background:var(--control);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-xl)"></div><div class="mono muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">xl</div></div>
+                <div style="text-align:center"><div style="width:var(--space-10);height:var(--space-10);background:var(--control);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-card)"></div><div class="mono muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">card</div></div>
+                <div style="text-align:center"><div style="width:var(--space-10);height:var(--space-10);background:var(--control);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-pill)"></div><div class="mono muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">pill</div></div>
+              </div>
+            </div></section>
+
+            <!-- BADGES (next to radii) -->
+            <section class="card"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Status &amp; badges</div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                <span class="badge badge-pos"><span class="dot"></span>Filled</span>
+                <span class="badge badge-info"><span class="dot pulse"></span>Open</span>
+                <span class="badge badge-warn"><span class="dot pulse"></span>Pending</span>
+                <span class="badge badge-neg"><span class="dot"></span>Rejected</span>
+                <span class="badge">Neutral</span>
+                <span class="led"><span class="dot" style="background:var(--pos)"></span>Connected</span>
+                <span class="led"><span class="dot" style="background:var(--warn)"></span>Delayed</span>
+                <span class="led"><span class="dot" style="background:var(--neg)"></span>Disconnected</span>
+              </div>
+            </div></section>
+
+            <!-- BUTTONS -->
+            <section class="card sg-span"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Buttons</div>
+              <div class="eyebrow" style="margin-bottom:var(--space-2)">Variants</div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn">Secondary</button>
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn btn--danger">Destructive</button>
+                <button class="btn" disabled>Disabled</button>
+                <button class="btn btn-primary"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-plus"/></svg>With icon</button>
+                <button class="btn btn-icon" aria-label="Add"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-plus"/></svg></button>
+                <button class="btn" disabled><span class="spinner"></span>Loading</button>
+              </div>
+              <div class="eyebrow" style="margin:var(--space-4) 0 var(--space-2)">Sizes</div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                <button class="btn btn-primary">Default · 32</button>
+                <button class="btn btn-primary btn-sm">Small · 28</button>
+                <button class="btn btn-icon" aria-label="Settings"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-settings"/></svg></button>
+                <button class="btn btn-ghost btn-sm">Ghost small</button>
+                <button class="btn btn-sm"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-zap"/></svg>Icon + text</button>
+              </div>
+            </div></section>
+
+            <!-- ICONS -->
+            <section class="card sg-span"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4)"><span class="card-title">Icons</span><span class="muted" style="font-size:var(--text-xs)">inline sprite · stroke 1.75</span></div>
+              <div class="icon-grid">
+                <div class="icon-cell"><svg class="oi"><use href="#i-layout-dashboard"/></svg><span>layout-dashboard</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-list-ordered"/></svg><span>list-ordered</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-briefcase"/></svg><span>briefcase</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-wallet"/></svg><span>wallet</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-receipt-text"/></svg><span>receipt-text</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-search"/></svg><span>search</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-chart-line"/></svg><span>chart-line</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-zap"/></svg><span>zap</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-file-text"/></svg><span>file-text</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-code-2"/></svg><span>code-2</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-git-branch"/></svg><span>git-branch</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-layout-grid"/></svg><span>layout-grid</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-settings"/></svg><span>settings</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-menu"/></svg><span>menu</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-chevron-right"/></svg><span>chevron-right</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-chevron-down"/></svg><span>chevron-down</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-moon"/></svg><span>moon</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-sun"/></svg><span>sun</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-plus"/></svg><span>plus</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-arrow-up-right"/></svg><span>arrow-up-right</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-arrow-down-right"/></svg><span>arrow-down-right</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-arrow-right"/></svg><span>arrow-right</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-shield"/></svg><span>shield</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-gauge"/></svg><span>gauge</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-book-open"/></svg><span>book-open</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-graduation-cap"/></svg><span>graduation-cap</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-check"/></svg><span>check</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-x"/></svg><span>x</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-triangle-alert"/></svg><span>triangle-alert</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-info"/></svg><span>info</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-globe"/></svg><span>globe</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-box"/></svg><span>box</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-key-round"/></svg><span>key-round</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-grip-vertical"/></svg><span>grip-vertical</span></div>
+                <div class="icon-cell"><svg class="oi"><use href="#i-eye"/></svg><span>eye</span></div>
+              </div>
+            </div></section>
+
+            <!-- INPUTS (left) with a stacked column of tooltip/toast/menu/multi/scrollbar (right) -->
+            <section class="card"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Inputs &amp; controls</div>
+              <div class="stack-3">
+                <div class="field"><label class="field-label" for="sg-f1">Symbol</label><input class="input" id="sg-f1" placeholder="e.g. NIFTY28NOV24500CE" /></div>
+                <div class="field"><label class="field-label" for="sg-f2">With leading icon</label><div class="input-group"><svg class="oi"><use href="#i-search"/></svg><input class="input" id="sg-f2" placeholder="Search symbol" /></div></div>
+                <div class="field"><label class="field-label" for="sg-f3">Quantity</label><input class="input input--invalid" id="sg-f3" value="0" /><span class="field-error">Quantity must be greater than 0</span></div>
+                <div class="field"><label class="field-label" for="sg-f4">Notes</label><textarea class="input textarea" id="sg-f4" placeholder="Optional"></textarea><span class="field-hint">Visible only to you.</span></div>
+                <div class="field"><span class="field-label">Underlying</span><button class="select-trigger">NIFTY <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm);transform:rotate(90deg)"><use href="#i-chevron-right"/></svg></button></div>
+                <div class="segmented"><button class="seg is-on">All</button><button class="seg">Open</button><button class="seg">Filled</button></div>
+                <div class="row" style="gap:var(--space-4);flex-wrap:wrap">
+                  <label class="check"><input type="checkbox" checked /><span class="mark"><svg class="oi"><use href="#i-check"/></svg></span>Remember me</label>
+                  <label class="switch"><input type="checkbox" checked /><span class="track"></span><span class="knob"></span></label>
+                </div>
+                <div class="field"><label class="field-label" for="sg-f5">Disabled</label><input class="input" id="sg-f5" placeholder="Disabled field" disabled /></div>
+              </div>
+            </div></section>
+
+            <div class="sg-stack">
+              <!-- TOOLTIPS -->
+              <section class="card"><div class="well">
+                <div class="card-title" style="margin-bottom:var(--space-4)">Tooltips</div>
+                <div class="row" style="flex-wrap:wrap;gap:var(--space-3)">
+                  <button class="btn tip" data-tip="Tooltip on top">Top</button>
+                  <button class="btn tip tip-right" data-tip="Tooltip on right">Right</button>
+                  <button class="btn tip tip-bottom" data-tip="Tooltip on bottom">Bottom</button>
+                  <button class="btn tip tip-left" data-tip="Tooltip on left">Left</button>
+                  <button class="btn tip tip-right tip-pos" data-tip="Accent from element">Accent</button>
+                </div>
+              </div></section>
+
+              <!-- TOASTS -->
+              <section class="card"><div class="well">
+                <div class="card-title" style="margin-bottom:var(--space-4)">Toast notifications</div>
+                <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                  <button class="btn" onclick="oaToast({type:'success',title:'Order filled',desc:'NIFTY 24500 CE · 75 @ 128.40'})">Success</button>
+                  <button class="btn" onclick="oaToast({type:'error',title:'Order rejected',desc:'Margin shortfall of 4,120'})">Error</button>
+                  <button class="btn" onclick="oaToast({type:'warning',title:'Depth thin',desc:'Widening tolerance to 3 ticks'})">Warning</button>
+                  <button class="btn" onclick="oaToast({type:'info',title:'Connected',desc:'WebSocket connected · NSE depth 5'})">Info</button>
+                </div>
+              </div></section>
+
+              <!-- MENUS -->
+              <section class="card"><div class="well">
+                <div class="card-title" style="margin-bottom:var(--space-4)">Dropdown menu</div>
+                <div class="row" style="flex-wrap:wrap;gap:var(--space-3);align-items:flex-start">
+                  <div class="dropdown">
+                    <button class="btn" data-menu="#sg-cols" aria-haspopup="menu" aria-expanded="false">Columns <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm);transform:rotate(90deg)"><use href="#i-chevron-right"/></svg></button>
+                    <div class="menu" id="sg-cols" role="menu" hidden>
+                      <button class="menu-item is-selected" role="menuitem" data-check>Symbol <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <button class="menu-item is-selected" role="menuitem" data-check>Price <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <button class="menu-item" role="menuitem" data-check>Quantity <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-item" role="menuitem">Reset columns</button>
+                    </div>
+                  </div>
+                  <div class="dropdown">
+                    <button class="btn" data-menu="#sg-filter" aria-haspopup="menu" aria-expanded="false">Filter <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm);transform:rotate(90deg)"><use href="#i-chevron-right"/></svg></button>
+                    <div class="menu menu-right" id="sg-filter" role="menu" hidden>
+                      <button class="menu-item" role="menuitem">All orders</button>
+                      <button class="menu-item" role="menuitem">Open only</button>
+                      <button class="menu-item" role="menuitem">Filled today</button>
+                    </div>
+                  </div>
+                </div>
+              </div></section>
+
+              <!-- MULTI-SELECT -->
+              <section class="card"><div class="well">
+                <div class="card-title" style="margin-bottom:var(--space-4)">Multi-select dropdown</div>
+                <div class="dropdown">
+                  <button class="btn" data-menu="#sg-multi" data-label="Columns" aria-haspopup="menu" aria-expanded="false">Columns <span data-sel class="muted" style="font-size:var(--text-xs)"></span> <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm);transform:rotate(90deg)"><use href="#i-chevron-right"/></svg></button>
+                  <div class="menu" id="sg-multi" role="menu" data-multi hidden>
+                    <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Symbol</button>
+                    <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Price</button>
+                    <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Quantity</button>
+                    <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Status</button>
+                    <div class="menu-footer">
+                      <button class="menu-item" data-multi-clear style="min-height:var(--size-control-sm)">Clear</button>
+                      <button class="menu-item" style="min-height:var(--size-control-sm);color:var(--accent)">Done</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-3)">Opens with 2 selected · toggles stay open</div>
+              </div></section>
+
+              <!-- SCROLLBAR -->
+              <section class="card"><div class="well">
+                <div class="card-title" style="margin-bottom:var(--space-3)">Scrollbars</div>
+                <div style="max-height:128px;overflow-y:auto;border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-md);padding:var(--space-2)">
+                  <div class="stack-2">
+                    <div class="between" style="font-size:var(--text-sm)"><span>NIFTY28NOV24500CE</span><span class="num muted">128.40</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>BANKNIFTY28NOV52000PE</span><span class="num muted">210.15</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>RELIANCE</span><span class="num muted">2,845.60</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>TATAMOTORS</span><span class="num muted">968.25</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>INFY</span><span class="num muted">1,712.80</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>HDFCBANK</span><span class="num muted">1,648.00</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>ICICIBANK</span><span class="num muted">1,205.30</span></div>
+                    <div class="between" style="font-size:var(--text-sm)"><span>SBIN</span><span class="num muted">812.45</span></div>
+                  </div>
+                </div>
+              </div></section>
+            </div>
+
+            <!-- CARDS -->
+            <section class="card sg-span"><div class="well">
+              <div class="card-title" style="margin-bottom:var(--space-4)">Cards</div>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="card"><div class="well"><div class="card-title">Basic</div><div class="card-sub">Outer box + inset well.</div></div></div>
+                <div class="card"><div class="card-header"><div><div class="card-title">Header + actions</div><div class="card-sub">Title row on the outer box</div></div><div class="card-actions"><button class="btn btn-sm">Action</button></div></div><div class="well" style="padding:var(--space-3)"><span class="muted" style="font-size:var(--text-sm)">Body</span></div></div>
+                <div class="card card--interactive"><div class="well"><div class="card-title">Interactive</div><div class="card-sub">Lifts on hover</div></div></div>
+                <div class="card card--flush"><div class="card-header"><div class="card-title">Flush</div></div><div class="well"><div style="padding:var(--space-3)" class="muted">Edge-to-edge body</div></div></div>
+              </div>
+            </div></section>
+
+            <!-- DRAG & DROP -->
+            <section class="card sg-span"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4)"><span class="card-title">Drag &amp; drop cards</span><span class="muted" style="font-size:var(--text-xs)">pointer drag · lifted ghost</span></div>
+              <div class="dnd-grid" data-sortable>
+                <div class="card" data-drag>
+                  <div class="card-header" style="padding:var(--space-2) var(--space-3)"><div class="row" style="gap:var(--space-2)"><span class="dnd-handle"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-grip-vertical"/></svg></span><span class="card-title">Funds</span></div><span class="num" style="color:var(--fg)">12.45L</span></div>
+                </div>
+                <div class="card" data-drag>
+                  <div class="card-header" style="padding:var(--space-2) var(--space-3)"><div class="row" style="gap:var(--space-2)"><span class="dnd-handle"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-grip-vertical"/></svg></span><span class="card-title">P&amp;L</span></div><span class="num pos">+9,265.50</span></div>
+                </div>
+                <div class="card" data-drag>
+                  <div class="card-header" style="padding:var(--space-2) var(--space-3)"><div class="row" style="gap:var(--space-2)"><span class="dnd-handle"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-grip-vertical"/></svg></span><span class="card-title">Margin</span></div><span class="num info">38.1%</span></div>
+                </div>
+                <div class="card" data-drag>
+                  <div class="card-header" style="padding:var(--space-2) var(--space-3)"><div class="row" style="gap:var(--space-2)"><span class="dnd-handle"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon)"><use href="#i-grip-vertical"/></svg></span><span class="card-title">Orders</span></div><span class="badge badge-info"><span class="dot pulse"></span>2 open</span></div>
+                </div>
+              </div>
+              <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-3)">Grab a card and drag — it lifts and follows the pointer, others slide to make room</div>
+            </div></section>
+
+            <!-- TABLE -->
+            <section class="card sg-span"><div class="well" style="padding:0;overflow-x:auto">
+              <table class="tbl num">
+                <thead><tr><th>Symbol</th><th>Side</th><th class="right">Price</th><th class="right">Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="sym">NIFTY28NOV24500CE</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td class="right">128.40</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td></tr>
+                  <tr><td class="sym">BANKNIFTY28NOV52000PE</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td class="right">210.15</td><td class="right"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td></tr>
+                </tbody>
+              </table>
+            </div></section>
+
+            <!-- RULE -->
+            <div class="card sg-span"><div class="well">
+              <div class="row" style="gap:var(--space-2)"><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--warn)"><use href="#i-shield"/></svg><span style="font-size:var(--text-sm)"><strong style="font-weight:var(--fw-semibold)">Rules:</strong> components use tokens only. Layouts maximise space — no dead gaps, content packs and reflows by available width, never fixed heights that strand whitespace.</span></div>
+            </div></div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>

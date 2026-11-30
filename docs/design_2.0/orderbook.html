@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Book · OpenAlgo Design 2.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="orderbook" data-crumb="Order Book">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+    <div class="app">
+      <aside class="sidebar" id="oa-sidebar"></aside>
+      <div class="main">
+        <header class="topbar" id="oa-topbar"></header>
+        <main class="page">
+          <div class="page-inner">
+            <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+              <div>
+                <h1 class="page-title">Order Book</h1>
+                <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">All orders for today, live from your broker session</p>
+              </div>
+              <div class="row">
+                <button class="btn"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-zap"/></svg>Refresh</button>
+                <button class="btn btn-primary"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-plus"/></svg>New order</button>
+              </div>
+            </div>
+
+            <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+              <span class="badge badge-info"><span class="dot pulse"></span>2 open</span>
+              <span class="badge badge-pos"><span class="dot"></span>12 filled</span>
+              <span class="badge badge-warn"><span class="dot"></span>1 pending</span>
+              <span class="badge badge-neg"><span class="dot"></span>1 rejected</span>
+            </div>
+
+            <section class="card">
+              <div class="row" style="padding:var(--space-2) var(--space-3) var(--space-3)">
+                <label class="search" style="width:280px">
+                  <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-search"/></svg>
+                  <input type="search" placeholder="Search symbol" aria-label="Search symbol" />
+                  <kbd style="font-size:var(--text-2xs);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-xs);padding:0 var(--space-1-5)">/</kbd>
+                </label>
+                <div class="segmented">
+                  <button class="seg is-on">All</button>
+                  <button class="seg">Open</button>
+                  <button class="seg">Filled</button>
+                  <button class="seg">Rejected</button>
+                </div>
+                <div class="row" style="margin-left:auto">
+                  <div class="dropdown">
+                    <button class="btn btn-sm" data-menu="#ob-cols" aria-haspopup="menu" aria-expanded="false">Columns <svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs);transform:rotate(90deg)"><use href="#i-chevron-right"/></svg></button>
+                    <div class="menu menu-right" id="ob-cols" role="menu" hidden>
+                      <button class="menu-item is-selected" role="menuitem" data-check>Symbol <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <button class="menu-item is-selected" role="menuitem" data-check>Price <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <button class="menu-item" role="menuitem" data-check>Quantity <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <button class="menu-item" role="menuitem" data-check>Status <svg class="oi check"><use href="#i-check"/></svg></button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-item" role="menuitem">Reset columns</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-sm"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Export</button>
+                </div>
+              </div>
+              <div class="well" style="padding:0;overflow-x:auto">
+                <table class="tbl num">
+                  <thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Type</th><th class="right">Qty</th><th class="right">Price</th><th class="right">Status</th><th class="right">Actions</th></tr></thead>
+                  <tbody>
+                    <tr><td class="muted">10:42:18</td><td class="sym">NIFTY28NOV24500CE</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td>MARKET</td><td class="right">75</td><td class="right">128.40</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td><td class="right muted">—</td></tr>
+                    <tr><td class="muted">10:39:02</td><td class="sym">BANKNIFTY28NOV52000PE</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td>LIMIT</td><td class="right">30</td><td class="right">210.15</td><td class="right"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td><td class="right"><button class="btn btn-sm btn-ghost">Modify</button></td></tr>
+                    <tr><td class="muted">10:31:44</td><td class="sym">RELIANCE</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td>LIMIT</td><td class="right">120</td><td class="right">2,845.60</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td><td class="right muted">—</td></tr>
+                    <tr><td class="muted">10:28:10</td><td class="sym">TATAMOTORS</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td>SL-M</td><td class="right">60</td><td class="right">968.25</td><td class="right"><span class="badge badge-warn"><span class="dot pulse"></span>Pending</span></td><td class="right"><button class="btn btn-sm btn-ghost">Cancel</button></td></tr>
+                    <tr><td class="muted">10:21:57</td><td class="sym">INFY</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td>MARKET</td><td class="right">90</td><td class="right">1,712.80</td><td class="right"><span class="badge badge-neg" style="opacity:var(--op-soft)"><span class="dot"></span>Rejected</span></td><td class="right muted">—</td></tr>
+                    <tr><td class="muted">10:15:03</td><td class="sym">HDFCBANK</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td>LIMIT</td><td class="right">40</td><td class="right">1,648.00</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td><td class="right muted">—</td></tr>
+                    <tr><td class="muted">10:09:51</td><td class="sym">BANKNIFTY28NOV51500CE</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td>LIMIT</td><td class="right">15</td><td class="right">305.50</td><td class="right"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td><td class="right"><button class="btn btn-sm btn-ghost">Modify</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="between" style="padding:var(--space-3)">
+                <span class="muted" style="font-size:var(--text-xs)">Showing 7 of 16 orders</span>
+                <div class="row"><button class="btn btn-sm">Previous</button><button class="btn btn-sm">Next</button></div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>
