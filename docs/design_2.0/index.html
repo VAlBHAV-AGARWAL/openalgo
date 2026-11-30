@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dashboard · OpenAlgo Design 2.0</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./components.css" />
   </head>
@@ -17,9 +16,13 @@
         <header class="topbar" id="oa-topbar"></header>
         <main class="page">
           <div class="page-inner">
-            <!-- header -->
-            <div class="between" style="align-items:flex-start;flex-wrap:wrap">
-              <div>
+
+            <!-- ============================================================
+                 Header - title block + Master Contract status.
+                 Port target: Dashboard.tsx lines 306-328.
+                 ============================================================ -->
+            <div class="page-head">
+              <div class="page-head-main">
                 <h1 class="page-title">Trading Dashboard</h1>
                 <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">
                   Overview of your trading account and market positions
@@ -28,149 +31,148 @@
               <span class="badge badge-lg">
                 <span class="muted">Master Contract</span>
                 <span class="dot" style="background:var(--pos)"></span>
-                <span>Ready · 114,204 symbols</span>
+                <span>Ready (114,204 symbols)</span>
               </span>
             </div>
 
-            <!-- stats -->
+            <!-- ============================================================
+                 Stats - five cards, one per margin field.
+                 Port target: Dashboard.tsx lines 330-445.
+                 Value strings mirror formatIndianNumber(): no group
+                 separators, Cr/L suffix over a lakh.
+                 ============================================================ -->
             <section class="stat-grid-5">
               <div class="card lift"><div class="well">
                 <div class="between"><span class="stat-label">Available Balance</span><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-wallet"/></svg></div>
                 <div class="stat-value" style="margin-top:var(--space-3)">12.45<span class="stat-unit">L</span></div>
-                <div style="margin-top:var(--space-3)"><span class="badge">Cash balance</span></div>
+                <div style="margin-top:var(--space-3)"><span class="badge">Cash Balance</span></div>
               </div></div>
 
               <div class="card lift"><div class="well">
                 <div class="between"><span class="stat-label">Collateral</span><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-shield"/></svg></div>
                 <div class="stat-value" style="margin-top:var(--space-3)">8.20<span class="stat-unit">L</span></div>
-                <div style="margin-top:var(--space-3)"><span class="badge">Total collateral</span></div>
+                <div style="margin-top:var(--space-3)"><span class="badge">Total Collateral</span></div>
               </div></div>
 
               <div class="card lift"><div class="well">
-                <div class="between">
-                  <span class="stat-label">Unrealized P&amp;L</span>
-                  <span class="row pos" style="gap:var(--space-1);font-size:var(--text-xs);font-weight:var(--fw-medium)"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-arrow-up-right"/></svg>+24.6%</span>
-                </div>
-                <div class="stat-value pos" style="margin-top:var(--space-3)">12,480.50</div>
-                <div style="margin-top:var(--space-3)"><span class="badge">Mark to market</span></div>
+                <div class="between"><span class="stat-label">Unrealized P&amp;L</span><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-chart-line"/></svg></div>
+                <div class="stat-value pos" style="margin-top:var(--space-3)">12480.50</div>
+                <div style="margin-top:var(--space-3)"><span class="badge badge-pos"><span class="dot"></span>Mark to Market</span></div>
               </div></div>
 
               <div class="card lift"><div class="well">
-                <div class="between">
-                  <span class="stat-label">Realized P&amp;L</span>
-                  <span class="row neg" style="gap:var(--space-1);font-size:var(--text-xs);font-weight:var(--fw-medium)"><svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-arrow-down-right"/></svg>-8.1%</span>
-                </div>
-                <div class="stat-value neg" style="margin-top:var(--space-3)">-3,215.00</div>
-                <div style="margin-top:var(--space-3)"><span class="badge">Booked P&amp;L</span></div>
+                <div class="between"><span class="stat-label">Realized P&amp;L</span><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-receipt-text"/></svg></div>
+                <div class="stat-value neg" style="margin-top:var(--space-3)">-3215.00</div>
+                <div style="margin-top:var(--space-3)"><span class="badge badge-neg"><span class="dot"></span>Booked P&amp;L</span></div>
               </div></div>
 
               <div class="card lift"><div class="well">
                 <div class="between"><span class="stat-label">Utilised Margin</span><svg class="oi" style="width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-gauge"/></svg></div>
-                <div class="stat-value" style="margin-top:var(--space-3)">4.75<span class="stat-unit">L</span></div>
-                <div style="margin-top:var(--space-3)"><span class="badge">Used margin</span></div>
+                <div class="stat-value info" style="margin-top:var(--space-3)">4.75<span class="stat-unit">L</span></div>
+                <div style="margin-top:var(--space-3)"><span class="badge badge-info"><span class="dot"></span>Used Margin</span></div>
               </div></div>
             </section>
 
-            <!-- equity + margin -->
-            <section class="grid gap-3 lg:grid-cols-3">
-              <div class="card lift lg:col-span-2"><div class="well">
-                <div class="between">
-                  <div>
-                    <div class="card-title">Account equity</div>
-                    <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Intraday · since 09:15 IST</div>
-                  </div>
-                  <span class="badge badge-pos"><span class="dot"></span> +12,480.50</span>
-                </div>
-                <div style="margin-top:var(--space-4)">
-                  <svg viewBox="0 0 560 120" preserveAspectRatio="none" style="width:100%;height:120px">
-                    <defs>
-                      <linearGradient id="eq" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" style="stop-color:var(--pos);stop-opacity:0.2" />
-                        <stop offset="100%" style="stop-color:var(--pos);stop-opacity:0" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,92 C40,84 62,66 104,70 C146,74 166,44 208,50 C250,56 268,34 310,38 C352,42 372,22 414,26 C456,30 500,14 560,18 L560,120 L0,120 Z" fill="url(#eq)" />
-                    <path d="M0,92 C40,84 62,66 104,70 C146,74 166,44 208,50 C250,56 268,34 310,38 C352,42 372,22 414,26 C456,30 500,14 560,18" fill="none" style="stroke:var(--pos);stroke-width:1.75;stroke-linecap:round" />
-                    <circle cx="560" cy="18" r="3.5" style="fill:var(--pos)" />
-                  </svg>
-                </div>
-              </div></div>
-
-              <div class="card lift"><div class="well" style="height:100%">
-                <div class="card-title">Margin used</div>
-                <div class="stat-value info" style="margin-top:var(--space-4)">38.1%</div>
-                <div class="progress" style="margin-top:var(--space-4)"><i class="info" style="width:38.1%"></i></div>
-                <div class="between muted" style="font-size:var(--text-xs);margin-top:var(--space-3)"><span>4.75L used</span><span>12.45L free</span></div>
-                <div class="between" style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:var(--bw-hairline) solid var(--line)">
-                  <span class="muted" style="font-size:var(--text-sm)">Buying power</span>
-                  <span class="num" style="font-size:var(--text-base);font-weight:var(--fw-semibold)">17.20L</span>
-                </div>
-              </div></div>
-            </section>
-
-            <!-- recent orders -->
-            <section class="card">
-              <div class="row" style="padding:var(--space-2) var(--space-3) var(--space-3)">
-                <div style="flex:1;min-width:0">
-                  <div class="card-title">Recent orders</div>
-                  <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Live from your broker session</div>
-                </div>
-                <button class="btn">Filter</button>
-                <a class="btn" href="orderbook.html">View all <svg class="oi" style="width:var(--size-icon-sm);height:var(--size-icon-sm)"><use href="#i-arrow-right"/></svg></a>
-              </div>
-              <div class="well" style="padding:0;overflow-x:auto">
-                <table class="tbl">
-                  <thead><tr><th>Symbol</th><th>Side</th><th class="right">Qty</th><th class="right">Price</th><th class="right">Status</th><th class="right">Time</th></tr></thead>
-                  <tbody class="num">
-                    <tr><td class="sym">NIFTY28NOV24500CE</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td class="right">75</td><td class="right">128.40</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td><td class="right muted">10:42:18</td></tr>
-                    <tr><td class="sym">BANKNIFTY28NOV52000PE</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td class="right">30</td><td class="right">210.15</td><td class="right"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td><td class="right muted">10:39:02</td></tr>
-                    <tr><td class="sym">RELIANCE</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td class="right">120</td><td class="right">2,845.60</td><td class="right"><span class="badge badge-pos"><span class="dot"></span>Filled</span></td><td class="right muted">10:31:44</td></tr>
-                    <tr><td class="sym">TATAMOTORS</td><td><span class="badge badge-neg"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-down-right"/></svg>Sell</span></td><td class="right">60</td><td class="right">968.25</td><td class="right"><span class="badge badge-warn"><span class="dot pulse"></span>Pending</span></td><td class="right muted">10:28:10</td></tr>
-                    <tr><td class="sym">INFY</td><td><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>Buy</span></td><td class="right">90</td><td class="right">1,712.80</td><td class="right"><span class="badge badge-neg" style="opacity:var(--op-soft)"><span class="dot"></span>Rejected</span></td><td class="right muted">10:21:57</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <!-- quick access -->
+            <!-- ============================================================
+                 Quick Access - six entries, same hrefs and same copy.
+                 Port target: Dashboard.tsx lines 204-269, 456-502.
+                 The original tints each tile; here the tile is neutral and
+                 the icon carries no colour (RULES: colour is data).
+                 ============================================================ -->
             <section>
-              <div class="between" style="margin-bottom:var(--space-3)">
+              <div class="between" style="margin-bottom:var(--space-3);align-items:flex-end">
                 <h2 class="section-title">Quick Access</h2>
                 <span class="muted" style="font-size:var(--text-sm)">6 shortcuts</span>
               </div>
               <div class="qa-grid">
-                <a class="card lift" href="optionchain.html"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="#" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-search"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">OpenAlgo Symbols</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Universal symbology across brokers</div></div>
+                  <div style="min-width:0"><div class="card-title">OpenAlgo Symbols</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Universal symbology across brokers</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
-                <a class="card lift" href="logs.html"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="logs.html" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-file-text"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">Live Logs</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Real-time trading activity logs</div></div>
+                  <div style="min-width:0"><div class="card-title">Live Logs</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Real-time trading activity logs</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
-                <a class="card lift" href="styleguide.html"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="https://docs.openalgo.in" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-book-open"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">Design System</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Tokens &amp; component library</div></div>
+                  <div style="min-width:0"><div class="card-title">Documentation</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Tutorials, API docs &amp; features</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
-                <a class="card lift" href="#"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="#" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-chart-line"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">P&amp;L Tracker</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Live intraday MTM tracker</div></div>
+                  <div style="min-width:0"><div class="card-title">P&amp;L Tracker</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Live intraday MTM tracker</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
-                <a class="card lift" href="#"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="https://www.openalgo.in/learn" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-graduation-cap"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">OpenVarsity</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Learn algo trading with OpenAlgo</div></div>
+                  <div style="min-width:0"><div class="card-title">OpenVarsity</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Learn algo trading with OpenAlgo</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
-                <a class="card lift" href="#"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
+                <a class="card lift" href="#" style="text-decoration:none"><div class="well row" style="gap:var(--space-3-5);align-items:flex-start">
                   <span class="tile tile-lg"><svg class="oi"><use href="#i-zap"/></svg></span>
-                  <div style="min-width:0"><div class="card-title" style="font-size:var(--text-md)">Latency Monitor</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Monitor order &amp; API latency</div></div>
+                  <div style="min-width:0"><div class="card-title">Latency Monitor</div><div class="muted" style="font-size:var(--text-sm);margin-top:var(--space-0-5)">Monitor order &amp; API latency</div></div>
                   <svg class="oi" style="margin-left:auto;width:var(--size-icon);height:var(--size-icon);color:var(--fg-faint)"><use href="#i-arrow-up-right"/></svg>
                 </div></a>
               </div>
             </section>
+
+            <!-- ============================================================
+                 States - the branches the real page renders instead of (or
+                 beside) the happy path. Port target: Dashboard.tsx 66-202,
+                 273-301, 447-454.
+                 ============================================================ -->
+            <section>
+              <div class="between" style="margin-bottom:var(--space-3);align-items:flex-end">
+                <h2 class="section-title">States &amp; fallbacks</h2>
+                <span class="muted" style="font-size:var(--text-sm)">every other branch of the page</span>
+              </div>
+
+              <div class="cards-3">
+                <!-- loading: value renders as an ellipsis until funds arrive -->
+                <div class="card"><div class="well">
+                  <div class="eyebrow" style="margin-bottom:var(--space-3)">Loading funds</div>
+                  <span class="stat-label">Available Balance</span>
+                  <div class="stat-value" style="margin-top:var(--space-3)">...</div>
+                  <div style="margin-top:var(--space-3)"><span class="badge">Cash Balance</span></div>
+                </div></div>
+
+                <!-- funds request failed -->
+                <div class="card"><div class="well">
+                  <div class="eyebrow" style="margin-bottom:var(--space-3)">Funds error</div>
+                  <div class="notice notice-neg">
+                    <svg class="oi"><use href="#i-triangle-alert"/></svg>
+                    <div class="notice-text"><b>Failed to fetch margin data</b><br />The server's own message is shown here, falling back to this line when it sends none.</div>
+                  </div>
+                </div></div>
+
+                <!-- broker token rolled over, app session still valid -->
+                <div class="card"><div class="well">
+                  <div class="eyebrow" style="margin-bottom:var(--space-3)">Broker session expired</div>
+                  <div class="notice notice-warn">
+                    <svg class="oi"><use href="#i-key-round"/></svg>
+                    <div class="notice-text"><b>Your broker token has expired</b><br />Brokers roll tokens daily. Reconnect to continue trading.</div>
+                  </div>
+                  <a class="btn btn-primary" href="#" style="margin-top:var(--space-3)">Reconnect broker</a>
+                </div></div>
+              </div>
+            </section>
+
+            <!-- master contract: the four states of the header pill -->
+            <section class="card"><div class="well">
+              <div class="between" style="margin-bottom:var(--space-4);flex-wrap:wrap;gap:var(--space-2)">
+                <span class="card-title">Master contract status</span>
+                <span class="muted" style="font-size:var(--text-xs)">polled every 5s until ready</span>
+              </div>
+              <div class="row" style="flex-wrap:wrap;gap:var(--space-2)">
+                <span class="badge badge-lg"><span class="dot" style="background:var(--pos)"></span>Ready (114,204 symbols)</span>
+                <span class="badge badge-lg"><span class="dot pulse" style="background:var(--warn)"></span>Downloading...</span>
+                <span class="badge badge-lg"><span class="dot" style="background:var(--neg)"></span>Error</span>
+                <span class="badge badge-lg"><span class="dot pulse" style="background:var(--fg-faint)"></span>Checking...</span>
+              </div>
+            </div></section>
+
           </div>
         </main>
       </div>

@@ -82,6 +82,7 @@
   --size-badge-lg: 30px;
   --size-badge-dot: 6px;
   --size-sidebar: 244px;
+  --size-drawer: 288px;
   --size-topbar: 48px;
   --size-table-row: 46px;
   --size-table-head: 40px;
@@ -90,6 +91,7 @@
   --size-icon-sm: 14px;
   --size-icon: 16px;
   --size-page: 1200px;
+  --size-head-main: 320px;
   --size-tip-max: 220px;
   --size-toast: 360px;
   --size-tip-arrow: 10px;
@@ -167,7 +169,7 @@
   /* ============ COLOR - SEMANTIC SURFACES (LIGHT) ============ */
   --canvas: #f3f3f4;
   --panel: #ffffff;
-  --card: rgba(0, 0, 0, 0.018);
+  --card: #efeff0;
   --well: #ffffff;
   --control: #f4f4f5;
   --menu: #ffffff;
@@ -178,10 +180,15 @@
   --line-strong: rgba(0, 0, 0, 0.16);
   --accent: #0b0b0c;
   --accent-fg: #ffffff;
+  --accent-bg: var(--control);
+  --accent-bd: var(--line);
+  --mode-veil: none;
   --hover: rgba(0, 0, 0, 0.045);
   --depth: rgba(0, 0, 0, 0.12);
   --hi: rgba(255, 255, 255, 0.7);
   --topbar-bg: color-mix(in srgb, var(--canvas) 82%, transparent);
+  --blur-topbar: 12px;
+  --scrim: rgba(12, 12, 16, 0.42);
 
   /* ============ COLOR - DATA / SEMANTIC (LIGHT) ============ */
   --pos: oklch(0.5 0.15 150);
@@ -222,14 +229,22 @@
 
 /* =============================================================================
    DARK THEME OVERRIDES - only colour/elevation tokens change.
+   -----------------------------------------------------------------------------
+   The canvas is near-black, never #000. Pure black leaves nothing below it to
+   recess a well into, makes rgba(255,255,255,.08) hairlines read as rules, and
+   turns a full table of #f4f4f5 numerals into a glare (18.2:1 already, 19.1:1
+   on #000). It also bands the first few percent of --sheen and the grain.
    ============================================================================= */
 .dark {
-  --canvas: #08080a;
-  --panel: #111113;
-  --card: rgba(255, 255, 255, 0.045);
-  --well: #141416;
+  /* Surface ramp, bottom to top. The steps carry all of dark mode's depth:
+     shadows are invisible on a dark canvas, so each surface must clear the
+     one below it by ~2.5 L*. Measured against the ramp, not eyeballed. */
+  --canvas: #0a0a0c;  /* L* 2.8 - near-black, never #000: see the note above */
+  --panel: #121215;   /* L* 5.6 - sidebar / topbar */
+  --card: #131316;    /* L* 6.0 - solid, so a card is the same everywhere */
+  --well: #18181b;    /* L* 8.4 - the body a card holds */
   --control: rgba(255, 255, 255, 0.035);
-  --menu: #1a1a1d;
+  --menu: #202024;    /* L* 12.4 - overlays clear the well by the most */
   --fg: #f4f4f5;
   --fg-dim: #b4b4bd;
   --fg-faint: #9aa0a9;
@@ -241,6 +256,7 @@
   --depth: rgba(255, 255, 255, 0.06);
   --hi: rgba(255, 255, 255, 0.07);
   --topbar-bg: color-mix(in srgb, var(--canvas) 72%, transparent);
+  --scrim: rgba(4, 4, 6, 0.64);
 
   --pos: oklch(0.8 0.16 152);
   --neg: oklch(0.72 0.19 22);
@@ -269,4 +285,69 @@
   --grain-opacity: 0.02;
   --sheen: radial-gradient(1100px 520px at 18% -12%, rgba(255, 255, 255, 0.06), transparent 60%),
     radial-gradient(900px 460px at 100% -5%, rgba(255, 255, 255, 0.03), transparent 55%);
+}
+
+/* =============================================================================
+   ANALYZER MODE - the violet look.
+   -----------------------------------------------------------------------------
+   Same library, same structure: only tokens change, so every component follows
+   without knowing this mode exists. Two things happen:
+
+     1. --accent becomes violet. Primary buttons, the logo tile, the active nav
+        row and the mode chip all read --accent already, so they turn with it.
+     2. The surface ramp is re-tinted violet at the SAME luminance steps as the
+        live ramp, and --mode-veil lays a violet wash over the canvas. Depth is
+        preserved exactly; only hue moves.
+
+   It applies to both themes, so there are two blocks: plain (light) and
+   .dark.analyzer (dark, more specific so it wins inside .dark).
+   ============================================================================= */
+.analyzer {
+  --canvas: #f4f2fb;
+  --panel: #ffffff;
+  --card: #f1eef9;
+  --well: #ffffff;
+  --menu: #ffffff;
+  --line: rgba(86, 54, 150, 0.13);
+  --line-strong: rgba(86, 54, 150, 0.24);
+  --hover: rgba(86, 54, 150, 0.055);
+  --accent: oklch(0.55 0.2 300);
+  --accent-fg: #ffffff;
+  --accent-bg: color-mix(in srgb, var(--accent) 11%, transparent);
+  --accent-bd: color-mix(in srgb, var(--accent) 30%, transparent);
+  --mode-veil:
+    radial-gradient(1200px 640px at 12% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 104% -6%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 58%);
+}
+
+.dark.analyzer {
+  --canvas: #0a090f;  /* L* 2.7 - same step as live */
+  --panel: #13111d;   /* L* 5.7 */
+  --card: #14121d;    /* L* 6.1 */
+  --well: #1a1625;    /* L* 8.4 */
+  --menu: #221e30;    /* L* 12.5 */
+  --line: rgba(167, 139, 250, 0.16);
+  --line-strong: rgba(167, 139, 250, 0.28);
+  --hover: rgba(167, 139, 250, 0.08);
+  --accent: oklch(0.72 0.16 300);
+  --accent-fg: #0e0b16;
+  --accent-bg: color-mix(in srgb, var(--accent) 15%, transparent);
+  --accent-bd: color-mix(in srgb, var(--accent) 34%, transparent);
+  --mode-veil:
+    radial-gradient(1200px 640px at 12% -12%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 104% -6%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 58%);
+}
+
+/* =============================================================================
+   SMALL SCREENS - tap targets.
+   A 32px control is fine under a mouse and too small under a thumb, so the
+   control tokens grow below the sm breakpoint. Nothing else changes.
+   ============================================================================= */
+@media (max-width: 639px) {
+  :root {
+    --size-control: 38px;
+    --size-control-sm: 34px;
+    --size-nav-row: 44px;
+    --size-table-row: 44px;
+  }
 }
