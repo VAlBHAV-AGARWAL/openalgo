@@ -22,6 +22,18 @@ body {
 .mono { font-family: var(--font-mono); }
 kbd { font-family: var(--font-mono) !important; }
 
+/* ---- Text selection ------------------------------------------------------
+   Chrome is a term you click, not text you drag, so it is not selectable.
+   Numbers are data - they get copied into Excel and into tickets - so every
+   numeric surface opts back in. Form fields always stay selectable.
+   ------------------------------------------------------------------------- */
+html { -webkit-user-select: none; user-select: none; overflow-x: clip; }
+.num, .mono, .stat-value, .stat-unit, .stat-value-sm, .heat, .logline,
+input, textarea, select, [contenteditable] {
+  -webkit-user-select: text; user-select: text;
+}
+::selection { background: var(--accent-bd); color: var(--fg); }
+
 .page-title { font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
 .section-title { font-size: var(--text-lg); font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
 .card-title { font-family: var(--font-display); font-size: var(--text-md); font-weight: var(--fw-semibold); letter-spacing: var(--ls-tight); }
@@ -44,7 +56,7 @@ kbd { font-family: var(--font-mono) !important; }
 }
 
 /* ---- Texture layers ------------------------------------------------------ */
-.backdrop-layer { position: fixed; inset: 0; z-index: var(--z-base); pointer-events: none; background-image: var(--sheen); }
+.backdrop-layer { position: fixed; inset: 0; z-index: var(--z-base); pointer-events: none; background-image: var(--mode-veil), var(--sheen); }
 .grain-layer {
   position: fixed; inset: 0; z-index: var(--z-base); pointer-events: none;
   opacity: var(--grain-opacity); mix-blend-mode: overlay;
@@ -61,6 +73,8 @@ kbd { font-family: var(--font-mono) !important; }
   position: relative; background: var(--well); border: var(--bw-hairline) solid var(--line);
   border-radius: var(--radius-xl); padding: var(--space-4); box-shadow: var(--shadow-inset-hi);
 }
+/* a card that is a link (dashboard quick access) must lay out as a block */
+a.card { display: block; color: inherit; text-decoration: none; }
 .lift { transition: transform var(--dur-lift) var(--ease-out), border-color var(--dur-slow) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out); }
 .lift:hover { transform: translateY(var(--shift-lift)); border-color: var(--line-strong); box-shadow: var(--shadow-lift); }
 .divider { height: var(--bw-hairline); background: var(--line); border: 0; }
@@ -101,6 +115,7 @@ kbd { font-family: var(--font-mono) !important; }
 /* Single search pattern: a real <input> with a leading icon. */
 .search {
   display: flex; align-items: center; gap: var(--space-2); height: var(--size-control);
+  max-width: 100%;
   padding: 0 var(--space-2-5); border-radius: var(--radius-md);
   border: var(--bw-hairline) solid var(--line); background: var(--control); color: var(--fg-faint);
   transition: border-color var(--dur-base) var(--ease-out);
@@ -276,12 +291,18 @@ kbd { font-family: var(--font-mono) !important; }
 .card--interactive { cursor: pointer; }
 .card--interactive:hover { transform: translateY(var(--shift-lift)); border-color: var(--line-strong); box-shadow: var(--shadow-lift); }
 
-/* ---- Scrollbars (themed, monochrome) ------------------------------------- */
+/* ---- Scrollbars (themed, monochrome) -------------------------------------
+   Inside scroll containers only: tables, menus, the nav, text areas. The page
+   itself never shows a bar - it scrolls, it does not advertise that it can.
+   ------------------------------------------------------------------------- */
 * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
 *::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
 *::-webkit-scrollbar-track { background: var(--scrollbar-track); }
 *::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-pill); border: var(--bw-thick) solid transparent; background-clip: content-box; }
 *::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); background-clip: content-box; }
+/* The document scrollbar: hidden, but scrolling still works. */
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; }
 *::-webkit-scrollbar-corner { background: transparent; }
 
 /* ---- Settings rail (grouped nav + nested children) ----------------------- */
@@ -449,6 +470,25 @@ button.avatar { padding: 0; cursor: pointer; font-family: var(--font-sans); }
 .led { display: inline-flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-xs); font-weight: var(--fw-medium); color: var(--fg-dim); }
 .led .dot { width: var(--size-badge-dot); height: var(--size-badge-dot); }
 
+/* ---- Inline notice (a sentence in the flow, not a floating toast) -------- */
+.notice {
+  display: flex; align-items: flex-start; gap: var(--space-2-5);
+  padding: var(--space-3) var(--space-3-5); border-radius: var(--radius-md);
+  border: var(--bw-hairline) solid var(--line); background: var(--control);
+}
+.notice .oi { margin-top: var(--space-0-5); color: var(--fg-faint); width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.notice-text { font-size: var(--text-sm); line-height: var(--lh-snug); color: var(--fg-dim); }
+.notice-text b { font-weight: var(--fw-semibold); color: var(--fg); }
+.notice-neg { background: var(--neg-bg); border-color: var(--neg-bd); }
+.notice-neg .oi { color: var(--neg); }
+.notice-neg .notice-text b { color: var(--neg); }
+.notice-warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+.notice-warn .oi { color: var(--warn); }
+.notice-warn .notice-text b { color: var(--warn); }
+.notice-info { background: var(--info-bg); border-color: var(--info-bd); }
+.notice-info .oi { color: var(--info); }
+.notice-info .notice-text b { color: var(--info); }
+
 /* ---- Log lines ----------------------------------------------------------- */
 .logline { display: grid; grid-template-columns: var(--log-col-time) var(--log-col-level) 1fr; gap: var(--space-3); padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--text-sm); border-left: var(--bw-thick) solid transparent; }
 .logline:hover { background: var(--hover); }
@@ -467,7 +507,7 @@ button.avatar { padding: 0; cursor: pointer; font-family: var(--font-sans); }
 .heat { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs); }
 
 /* ---- App shell ----------------------------------------------------------- */
-.app { display: flex; min-height: 100vh; position: relative; z-index: var(--z-base); }
+.app { display: flex; min-height: 100vh; min-height: 100dvh; position: relative; z-index: var(--z-base); }
 .sidebar {
   width: var(--size-sidebar); flex: none; display: flex; flex-direction: column;
   border-right: var(--bw-hairline) solid var(--line); background: var(--panel);
@@ -485,18 +525,85 @@ button.avatar { padding: 0; cursor: pointer; font-family: var(--font-sans); }
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .topbar {
-  position: sticky; top: 0; z-index: var(--z-header); display: flex; align-items: center; gap: var(--space-3);
+  position: sticky; top: 0; z-index: var(--z-header); display: flex; align-items: center; gap: var(--space-2);
   height: var(--size-topbar); padding: 0 var(--space-6);
   border-bottom: var(--bw-hairline) solid var(--line); background: var(--topbar-bg);
+  backdrop-filter: blur(var(--blur-topbar));
 }
-.crumbs { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-base); color: var(--fg-faint); }
-.page { flex: 1; padding: var(--space-7); }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.btn-text { display: none; }
+.crumbs { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-base); color: var(--fg-faint); min-width: 0; }
+.crumbs span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page { flex: 1; padding: var(--space-7); min-width: 0; }
 .page-inner { width: 100%; max-width: var(--size-page); margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* ---- Page header (title block + a status chip on the right) -------------- */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+.page-head-main { flex: 1 1 var(--size-head-main); min-width: 0; }
+.page-head .badge { max-width: 100%; }
+
+/* ---- Mode chip (Live / Analyze) ----------------------------------------- */
+.modebtn {
+  font-family: inherit; font-size: var(--text-xs); font-weight: var(--fw-semibold); cursor: pointer;
+  color: var(--fg-dim); background: var(--accent-bg); border-color: var(--accent-bd);
+  transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.modebtn:hover { color: var(--fg); }
+.modebtn .dot { background: var(--pos); }
+.modebtn-label::after { content: "Live"; }
+.analyzer .modebtn { color: var(--accent); }
+.analyzer .modebtn .dot { background: var(--accent); }
+.analyzer .modebtn-label::after { content: "Analyze"; }
+
+/* ---- Navigation drawer (below lg) --------------------------------------- */
+.menu-btn { display: none; }
+.scrim {
+  position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--scrim);
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-lift) var(--ease-out);
+}
+@media (max-width: 1023px) {
+  .menu-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed; inset-block: 0; inset-inline-start: 0; z-index: var(--z-tooltip);
+    width: var(--size-drawer); max-width: 86vw; border-right: var(--bw-hairline) solid var(--line);
+    box-shadow: var(--shadow-lift);
+    transform: translateX(-100%); transition: transform var(--dur-lift) var(--ease-out);
+  }
+  .nav-open .sidebar { transform: none; }
+  .nav-open .scrim { opacity: 1; pointer-events: auto; }
+  .nav-open, .nav-open body { overflow: hidden; }
+  .topbar { padding: 0 var(--space-4); }
+  .crumbs { display: none; }
+  .page { padding: var(--space-4); }
+  .page-inner { gap: var(--space-4); }
+}
+@media (min-width: 640px) {
+  .btn-text { display: inline; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page { padding: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .scrim { transition: none; }
+}
 
 /* ---- Stat grid helpers --------------------------------------------------- */
 .stat-grid-5 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: var(--space-3); }
 @media (min-width: 640px) { .stat-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .stat-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .stat-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .stat-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---- Generic card grid (1 / 2 / 3) -------------------------------------- */
+.cards-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: var(--space-3); }
+@media (min-width: 640px) { .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- Overlays never wider than the screen ------------------------------- */
+@media (max-width: 639px) {
+  .menu { max-width: calc(100vw - var(--space-6)); }
+  .toast { max-width: calc(100vw - var(--space-6)); }
+  .tip::after { max-width: calc(100vw - var(--space-8)); }
+}
 
 /* ---- Quick access grid --------------------------------------------------- */
 .qa-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: var(--space-3); }

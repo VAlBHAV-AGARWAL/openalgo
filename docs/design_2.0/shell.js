@@ -65,11 +65,12 @@
   const crumb = document.body.dataset.crumb || document.title || "OpenAlgo";
   if (topbar) {
     topbar.innerHTML = `
+      <button class="btn btn-ghost btn-icon menu-btn" id="oa-nav" aria-label="Open navigation" aria-expanded="false" aria-controls="oa-sidebar">${I("menu")}</button>
       <div class="crumbs"><span>Home</span>${I("chevron-right")}<span style="color:var(--fg)">${crumb}</span></div>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:var(--space-2)">
-        <span class="badge"><span class="dot pulse" style="background:var(--pos)"></span> Live</span>
+      <div class="topbar-right">
+        <button class="badge modebtn" id="oa-mode" type="button" aria-pressed="false" aria-label="Switch to Analyze mode" title="Switch to Analyze mode"><span class="dot"></span><span class="modebtn-label" aria-hidden="true"></span></button>
         <button class="btn btn-ghost btn-icon tip tip-bottom" id="oa-theme" data-tip="Toggle theme" aria-label="Toggle theme">${I("sun")}</button>
-        <button class="btn" id="oa-neworder">${I("plus")} New order</button>
+        <button class="btn" id="oa-neworder">${I("plus")}<span class="btn-text">New order</span></button>
         <div class="dropdown">
           <button class="avatar tip tip-bottom" data-menu="#oa-profile" aria-haspopup="menu" aria-expanded="false" aria-label="Account" data-tip="Account">M</button>
           <div class="menu menu-right" id="oa-profile" role="menu" hidden>
@@ -86,23 +87,66 @@
       </div>`;
   }
 
+  // --- navigation drawer (the sidebar below lg) ----------------------------
+  const scrim = document.createElement("div");
+  scrim.className = "scrim";
+  // Inside .app: .app establishes a stacking context, so a scrim on <body>
+  // would paint over the drawer it is meant to sit behind.
+  (document.querySelector(".app") || document.body).appendChild(scrim);
+  const navBtn = document.getElementById("oa-nav");
+  const setNav = (open) => {
+    document.documentElement.classList.toggle("nav-open", open);
+    if (navBtn) navBtn.setAttribute("aria-expanded", String(open));
+  };
+  if (navBtn) navBtn.addEventListener("click", () => setNav(!document.documentElement.classList.contains("nav-open")));
+  scrim.addEventListener("click", () => setNav(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
+  if (sidebar) sidebar.querySelectorAll("a.nav-item").forEach((a) => a.addEventListener("click", () => setNav(false)));
+  const wide = window.matchMedia("(min-width: 1024px)");
+  const onWide = (e) => { if (e.matches) setNav(false); };
+  wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
+
   // --- theme ---------------------------------------------------------------
   const root = document.documentElement;
   const stored = localStorage.getItem("oa-d2-theme");
   root.classList.toggle("dark", (stored || "dark") === "dark");
-  const sync = () => {
+  const themeBtn = document.getElementById("oa-theme");
+  const syncTheme = () => {
     const u = document.querySelector("#oa-theme use");
     if (u) u.setAttribute("href", root.classList.contains("dark") ? "#i-sun" : "#i-moon");
   };
-  const btn = document.getElementById("oa-theme");
-  if (btn) {
-    btn.addEventListener("click", () => {
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
       root.classList.toggle("dark");
       localStorage.setItem("oa-d2-theme", root.classList.contains("dark") ? "dark" : "light");
-      sync();
+      syncTheme();
     });
   }
-  sync();
+  syncTheme();
+
+  // --- mode: Live / Analyze --------------------------------------------------
+  // Analyze is a token swap, not a second stylesheet: --accent turns violet and
+  // the surface ramp is re-tinted at the same luminance steps. Both themes keep
+  // working, so there are four looks and each is just a different set of tokens.
+  const storedMode = localStorage.getItem("oa-d2-mode");
+  root.classList.toggle("analyzer", storedMode === "analyzer");
+  const modeBtn = document.getElementById("oa-mode");
+  const syncMode = () => {
+    const on = root.classList.contains("analyzer");
+    if (modeBtn) {
+      modeBtn.setAttribute("aria-pressed", String(on));
+      modeBtn.title = on ? "Switch to Live mode" : "Switch to Analyze mode";
+      modeBtn.setAttribute("aria-label", modeBtn.title);
+    }
+  };
+  if (modeBtn) {
+    modeBtn.addEventListener("click", () => {
+      root.classList.toggle("analyzer");
+      localStorage.setItem("oa-d2-mode", root.classList.contains("analyzer") ? "analyzer" : "live");
+      syncMode();
+    });
+  }
+  syncMode();
 
   // --- toasts --------------------------------------------------------------
   const toastHost = () => {
