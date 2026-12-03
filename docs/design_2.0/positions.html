@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Positions · OpenAlgo Design 2.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="positions" data-crumb="Positions">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+    <div class="app">
+      <aside class="sidebar" id="oa-sidebar"></aside>
+      <div class="main">
+        <header class="topbar" id="oa-topbar"></header>
+        <main class="page">
+          <div class="page-inner">
+            <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+              <div>
+                <h1 class="page-title">Positions</h1>
+                <p class="muted" style="font-size:var(--text-base);margin-top:var(--space-1)">Net open positions with live mark-to-market</p>
+              </div>
+              <div class="row">
+                <span class="badge"><span class="dot pulse" style="background:var(--pos)"></span>Live prices</span>
+                <button class="btn">Square off all</button>
+              </div>
+            </div>
+
+            <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="card lift"><div class="well">
+                <span class="stat-label">Total P&amp;L</span>
+                <div class="stat-value pos" style="margin-top:var(--space-3)">+9,265.50</div>
+                <div style="margin-top:var(--space-3)"><span class="badge badge-pos"><svg class="oi" style="width:var(--size-icon-xs);height:var(--size-icon-xs)"><use href="#i-arrow-up-right"/></svg>+3.42%</span></div>
+              </div></div>
+              <div class="card lift"><div class="well">
+                <span class="stat-label">Day's M2M</span>
+                <div class="stat-value pos" style="margin-top:var(--space-3)">+4,120.00</div>
+                <div style="margin-top:var(--space-3)"><span class="badge">Since open</span></div>
+              </div></div>
+              <div class="card lift"><div class="well">
+                <span class="stat-label">Exposure</span>
+                <div class="stat-value" style="margin-top:var(--space-3)">6.10<span class="stat-unit">L</span></div>
+                <div style="margin-top:var(--space-3)"><span class="badge">Notional</span></div>
+              </div></div>
+              <div class="card lift"><div class="well">
+                <span class="stat-label">Margin used</span>
+                <div class="stat-value info" style="margin-top:var(--space-3)">38.1%</div>
+                <div class="progress" style="margin-top:var(--space-3)"><i class="info" style="width:38.1%"></i></div>
+              </div></div>
+            </section>
+
+            <section class="card">
+              <div class="between" style="padding:var(--space-2) var(--space-3) var(--space-3)">
+                <div>
+                  <div class="card-title">Open positions</div>
+                  <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">4 legs · NFO &amp; NSE</div>
+                </div>
+                <div class="segmented"><button class="seg is-on">All</button><button class="seg">F&amp;O</button><button class="seg">Equity</button></div>
+              </div>
+              <div class="well" style="padding:0;overflow-x:auto">
+                <table class="tbl num">
+                  <thead><tr><th>Symbol</th><th>Product</th><th class="right">Qty</th><th class="right">Avg</th><th class="right">LTP</th><th class="right">P&amp;L</th><th class="right">Chg %</th><th class="right">Risk</th></tr></thead>
+                  <tbody>
+                    <tr><td class="sym">NIFTY28NOV24500CE</td><td>MIS</td><td class="right">75</td><td class="right">128.40</td><td class="right">141.20</td><td class="right"><span class="badge badge-pos">+960.00</span></td><td class="right pos">+9.97%</td><td class="right"><span class="badge badge-info">SL 118</span></td></tr>
+                    <tr><td class="sym">BANKNIFTY28NOV52000PE</td><td>MIS</td><td class="right">-30</td><td class="right">210.15</td><td class="right">188.40</td><td class="right"><span class="badge badge-pos">+652.50</span></td><td class="right pos">+10.35%</td><td class="right"><span class="badge badge-info">Target 175</span></td></tr>
+                    <tr><td class="sym">RELIANCE</td><td>CNC</td><td class="right">120</td><td class="right">2,845.60</td><td class="right">2,812.30</td><td class="right"><span class="badge badge-neg">-3,996.00</span></td><td class="right neg">-1.17%</td><td class="right"><span class="badge badge-warn">SL near</span></td></tr>
+                    <tr><td class="sym">TATAMOTORS</td><td>NRML</td><td class="right">-60</td><td class="right">968.25</td><td class="right">954.10</td><td class="right"><span class="badge badge-pos">+849.00</span></td><td class="right pos">+1.46%</td><td class="right"><span class="badge badge-info">Trailing</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="grid gap-3 lg:grid-cols-3">
+              <div class="card lg:col-span-2"><div class="well">
+                <div class="between"><span class="card-title">P&amp;L by leg</span><span class="muted" style="font-size:var(--text-xs)">Intraday</span></div>
+                <div class="stack-3" style="margin-top:var(--space-4)">
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">NIFTY 24500 CE</span><span class="num pos">+960.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1-5)"><i class="pos" style="width:62%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">BANKNIFTY 52000 PE</span><span class="num pos">+652.50</span></div>
+                    <div class="progress" style="margin-top:var(--space-1-5)"><i class="pos" style="width:41%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">RELIANCE</span><span class="num neg">-3,996.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1-5)"><i class="neg" style="width:88%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">TATAMOTORS</span><span class="num pos">+849.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1-5)"><i class="pos" style="width:54%"></i></div>
+                  </div>
+                </div>
+              </div></div>
+              <div class="card"><div class="well" style="height:100%">
+                <span class="card-title">Risk summary</span>
+                <dl style="margin-top:var(--space-3)">
+                  <div class="kv"><dt>Stop-losses set</dt><dd class="pos">4 / 4</dd></div>
+                  <div class="kv"><dt>Nearest SL</dt><dd class="warn">RELIANCE</dd></div>
+                  <div class="kv"><dt>Max daily loss</dt><dd>₹25,000</dd></div>
+                  <div class="kv"><dt>Auto square-off</dt><dd>15:15 IST</dd></div>
+                </dl>
+              </div></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>
