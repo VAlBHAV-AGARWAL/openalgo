@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Style Guide · OpenAlgo Design 2.0 / Idea 2</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="styleguide" data-crumb="Style Guide">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+
+    <div class="shell">
+      <header class="topbar" id="oa-topbar"></header>
+
+      <main class="viewport">
+        <div class="page">
+
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <h1 class="page-title">Style Guide / Idea 2</h1>
+              <p class="muted" style="font-size:var(--text-sm);margin:var(--space-1) 0 0">
+                Header-first shell, icon rail on the right, one border per object, whole viewport.
+              </p>
+            </div>
+            <div class="row-wrap">
+              <button class="btn" id="sg-theme">Toggle theme</button>
+              <button class="btn" id="sg-density">Toggle density</button>
+              <button class="btn btn-primary" id="sg-mode">Toggle Live / Analyze</button>
+            </div>
+          </div>
+
+          <!-- The idea, in four sentences. -->
+          <section class="panel">
+            <div class="panel-head"><div class="panel-title">The change from Idea 1</div></div>
+            <div class="panel-body grid grid-3">
+              <div class="stack-1">
+                <div class="eyebrow">Chrome</div>
+                <div class="card-title">Two regions, not three</div>
+                <p class="muted" style="font-size:var(--text-sm);margin:0;line-height:var(--lh-normal)">
+                  A single 46px top bar carries the brand, every destination and every setting as a
+                  dropdown. The only other chrome is a 54px icon rail on the right. No left sidebar,
+                  so the viewport starts at the first pixel.
+                </p>
+              </div>
+              <div class="stack-1">
+                <div class="eyebrow">Depth</div>
+                <div class="card-title">One border per object</div>
+                <p class="muted" style="font-size:var(--text-sm);margin:0;line-height:var(--lh-normal)">
+                  Idea 1 nested a card inside a card. A trading screen is read all day, so the nested
+                  frame is gone: a panel is one surface with one hairline, and groups inside it are
+                  separated by a hairline rather than a second box.
+                </p>
+              </div>
+              <div class="stack-1">
+                <div class="eyebrow">Density</div>
+                <div class="card-title">Rows are a product decision</div>
+                <p class="muted" style="font-size:var(--text-sm);margin:0;line-height:var(--lh-normal)">
+                  Row, header and control heights are tokens, and the header can switch a compact set
+                  that removes air without changing a colour or a component.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="sg-grid">
+
+            <!-- Type -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Type</div><div class="panel-tools"><span class="muted" style="font-size:var(--text-xs)">General Sans · Satoshi · JetBrains Mono</span></div></div>
+              <div class="panel-body stack-2">
+                <div class="between"><span class="display" style="font-size:var(--text-2xl);font-weight:var(--fw-semibold)">Headings</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-2xl / display</code></div>
+                <div class="between"><span class="section-title">Section title</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-md</code></div>
+                <div class="between"><span class="card-title">Card title</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-base</code></div>
+                <div class="between"><span style="font-size:var(--text-base)">Body text, the size every row uses</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-base</code></div>
+                <div class="between"><span style="font-size:var(--text-xs)">Small text</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-xs</code></div>
+                <div class="between"><span class="eyebrow">Eyebrow label</span><code class="mono muted" style="font-size:var(--text-2xs)">--text-2xs</code></div>
+                <div class="between"><span class="num" style="font-size:var(--text-2xl);font-weight:var(--fw-semibold)">12,48,300.50</span><span class="muted" style="font-size:var(--text-xs)">figures are always mono</span></div>
+                <div class="between"><span class="stat-value">1.42<span class="stat-unit">Cr</span></span><span class="muted" style="font-size:var(--text-xs)">stat value</span></div>
+              </div>
+            </section>
+
+            <!-- Surfaces -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Surfaces and data colour</div></div>
+              <div class="panel-body stack-2">
+                <div class="grid grid-4" style="gap:var(--space-2)">
+                  <div><div class="swatch" style="background:var(--canvas)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">canvas</div></div>
+                  <div><div class="swatch" style="background:var(--panel)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">panel</div></div>
+                  <div><div class="swatch" style="background:var(--well)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">well</div></div>
+                  <div><div class="swatch" style="background:var(--menu)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">menu</div></div>
+                </div>
+                <div class="grid grid-4" style="gap:var(--space-2);margin-top:var(--space-2)">
+                  <div><div class="swatch" style="background:var(--pos)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">pos</div></div>
+                  <div><div class="swatch" style="background:var(--neg)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">neg</div></div>
+                  <div><div class="swatch" style="background:var(--warn)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">warn</div></div>
+                  <div><div class="swatch" style="background:var(--info)"></div><div class="muted" style="font-size:var(--text-2xs);margin-top:var(--space-1)">info</div></div>
+                </div>
+                <div class="notice" style="margin-top:var(--space-2)">
+                  <svg class="oi"><use href="#i-info"/></svg>
+                  <div class="notice-text">Colour is data. Chrome - bars, rail, buttons, panels - stays neutral in every mode.</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Buttons -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Buttons</div></div>
+              <div class="panel-body stack-3">
+                <div class="row-wrap">
+                  <button class="btn btn-primary"><svg class="oi"><use href="#i-plus"/></svg>Primary</button>
+                  <button class="btn">Secondary</button>
+                  <button class="btn btn-ghost">Ghost</button>
+                  <button class="btn btn--danger">Danger</button>
+                  <button class="btn" disabled>Disabled</button>
+                </div>
+                <div class="row-wrap">
+                  <button class="btn btn-sm"><svg class="oi"><use href="#i-refresh"/></svg>Small</button>
+                  <button class="btn btn-sm btn-ghost">Small ghost</button>
+                  <button class="btn btn-icon" aria-label="Add"><svg class="oi"><use href="#i-plus"/></svg></button>
+                  <button class="btn btn-sm btn-icon btn-ghost" aria-label="More"><svg class="oi"><use href="#i-more-horizontal"/></svg></button>
+                  <button class="btn"><span class="spinner" aria-hidden="true"></span>Working</button>
+                </div>
+                <div class="row-wrap">
+                  <div class="segmented">
+                    <button class="seg is-on">All</button><button class="seg">Open</button><button class="seg">Filled</button>
+                  </div>
+                  <button class="select-trigger" style="width:150px">NIFTY<svg class="oi"><use href="#i-chevron-down"/></svg></button>
+                  <span class="badge">Badge</span>
+                  <span class="badge badge-pos"><span class="dot"></span>Filled</span>
+                  <span class="badge badge-warn"><span class="dot pulse"></span>Pending</span>
+                  <span class="badge badge-neg">Rejected</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Inputs -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Fields</div></div>
+              <div class="panel-body stack-3">
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="sg-a">Symbol</label>
+                    <div class="input-group"><svg class="oi"><use href="#i-search"/></svg><input class="input" id="sg-a" value="NIFTY28NOV24500CE" /></div>
+                    <span class="field-hint">Resolved through the master contract.</span>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="sg-b">Quantity</label>
+                    <input class="input num" id="sg-b" value="75" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="sg-c">Invalid</label>
+                    <input class="input input--invalid" id="sg-c" value="0" />
+                    <span class="field-error">Quantity must be a positive whole lot.</span>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="sg-d">Disabled</label>
+                    <input class="input" id="sg-d" value="Locked while orders are live" disabled />
+                  </div>
+                </div>
+                <div class="row-wrap" style="gap:var(--space-4)">
+                  <label class="switch"><input type="checkbox" checked aria-label="Switch on" /><span class="track"></span><span class="knob"></span></label>
+                  <label class="switch"><input type="checkbox" aria-label="Switch off" /><span class="track"></span><span class="knob"></span></label>
+                  <label class="check"><input type="checkbox" checked /><span class="mark"><svg class="oi"><use href="#i-check"/></svg></span>Checked</label>
+                  <label class="check"><input type="checkbox" /><span class="mark"><svg class="oi"><use href="#i-check"/></svg></span>Unchecked</label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Menubar + panel -->
+            <section class="panel sg-span">
+              <div class="panel-head">
+                <div class="panel-title">Menubar dropdown</div>
+                <div class="panel-sub">every screen and setting lives in these menus</div>
+              </div>
+              <div class="panel-body" style="display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-start;overflow-x:auto">
+                <div class="menu-panel" style="position:static;min-width:var(--size-menu-min)">
+                  <div class="menu-group">
+                    <div class="menu-group-title">Trading</div>
+                    <a class="ml" href="index.html"><svg class="oi"><use href="#i-layout-dashboard"/></svg><span class="ml-label">Dashboard</span><span class="ml-kbd">G D</span></a>
+                    <a class="ml" href="orderbook.html"><svg class="oi"><use href="#i-list-ordered"/></svg><span class="ml-label">Order Book</span><span class="ml-kbd">G O</span></a>
+                    <a class="ml" href="positions.html"><svg class="oi"><use href="#i-briefcase"/></svg><span class="ml-label">Positions</span><span class="ml-kbd">G P</span></a>
+                  </div>
+                  <div class="rule"></div>
+                  <div class="menu-group">
+                    <div class="menu-group-title">Build</div>
+                    <a class="ml ml--stack" href="#"><svg class="oi"><use href="#i-git-branch"/></svg><span class="ml-label">Flow<span class="ml-desc">No-code strategy graph</span></span></a>
+                    <a class="ml ml--stack" href="#"><svg class="oi"><use href="#i-target"/></svg><span class="ml-label">Strategy and RMS<span class="ml-desc">Multi-leg with risk rules</span></span></a>
+                  </div>
+                </div>
+
+                <div class="menu-panel" style="position:static;min-width:var(--size-menu-min)">
+                  <div class="menu-group">
+                    <div class="menu-group-title">Inline settings</div>
+                    <div class="ml-set"><span class="ml-set-label">Dark theme<small>Follows the canvas ramp</small></span><span class="switch"><input type="checkbox" checked aria-label="Dark theme" /><span class="track"></span><span class="knob"></span></span></div>
+                    <div class="ml-set"><span class="ml-set-label">Compact rows<small>One step tighter</small></span><span class="switch"><input type="checkbox" aria-label="Compact rows" /><span class="track"></span><span class="knob"></span></span></div>
+                    <div class="ml-set"><span class="ml-set-label">Show charges<small>Per fill and at the footer</small></span><span class="switch"><input type="checkbox" checked aria-label="Show charges" /><span class="track"></span><span class="knob"></span></span></div>
+                  </div>
+                </div>
+
+                <div class="menu" style="position:static" data-multi>
+                  <button class="menu-item is-selected" role="menuitem" data-check>Symbol <svg class="oi check"><use href="#i-check"/></svg></button>
+                  <button class="menu-item is-selected" role="menuitem" data-check>Price <svg class="oi check"><use href="#i-check"/></svg></button>
+                  <button class="menu-item" role="menuitem" data-check>Order id <svg class="oi check"><use href="#i-check"/></svg></button>
+                  <div class="menu-sep"></div>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>NSE</button>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>MCX</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Rail -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Rail</div><div class="panel-sub">icon only, right edge</div></div>
+              <div class="panel-body">
+                <div class="row" style="gap:var(--space-4);flex-wrap:wrap">
+                  <div class="rail demo-rail">
+                    <a class="rail-btn active" href="#" aria-label="Dashboard"><svg class="oi"><use href="#i-layout-dashboard"/></svg></a>
+                    <a class="rail-btn" href="#" aria-label="Option chain"><svg class="oi"><use href="#i-layout-grid"/></svg></a>
+                    <a class="rail-btn" href="#" aria-label="Positions"><svg class="oi"><use href="#i-briefcase"/></svg></a>
+                    <a class="rail-btn" href="#" aria-label="Orders"><svg class="oi"><use href="#i-list-ordered"/></svg></a>
+                    <span class="rail-sep"></span>
+                    <button class="rail-btn accent" aria-label="New order"><svg class="oi"><use href="#i-plus"/></svg></button>
+                    <button class="rail-btn" aria-label="Notifications"><svg class="oi"><use href="#i-bell"/></svg><span class="rail-badge"></span></button>
+                  </div>
+                  <div class="stack-1" style="max-width:340px">
+                    <div class="card-title">Rules</div>
+                    <p class="muted" style="font-size:var(--text-sm);margin:0;line-height:var(--lh-normal)">
+                      One icon per destination, a hairline separator, the primary action in the accent,
+                      and status at the bottom. Every icon carries a left tooltip and an aria-label,
+                      so the rail never needs a label row.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Table -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Table</div><div class="panel-sub">flush, sticky head, no inner frame</div></div>
+              <div class="panel-body flush" style="overflow:auto">
+                <table class="tbl num">
+                  <thead><tr><th>Symbol</th><th class="c">Side</th><th class="r">Qty</th><th class="r">P&amp;L</th><th class="r">Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="sym">NIFTY28NOV24500CE</td><td class="c pos">Buy</td><td class="r">75</td><td class="r pos">+960.00</td><td class="r"><span class="badge badge-pos">Filled</span></td></tr>
+                    <tr><td class="sym">BANKNIFTY28NOV52000PE</td><td class="c neg">Sell</td><td class="r">-30</td><td class="r pos">+652.50</td><td class="r"><span class="badge badge-info">Open</span></td></tr>
+                    <tr><td class="sym">RELIANCE</td><td class="c pos">Buy</td><td class="r">120</td><td class="r neg">-3,996.00</td><td class="r"><span class="badge badge-warn">Pending</span></td></tr>
+                    <tr><td class="sym">INFY</td><td class="c pos">Buy</td><td class="r">90</td><td class="r">—</td><td class="r"><span class="badge badge-neg">Rejected</span></td></tr>
+                    <tr class="grp"><td colspan="5">Morning session · 09:15 to 11:30</td></tr>
+                    <tr><td class="sym">TATAMOTORS</td><td class="c neg">Sell</td><td class="r">60</td><td class="r pos">+849.00</td><td class="r"><span class="badge badge-pos">Filled</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel-foot"><span>34px rows · 30px head · hairlines only</span><span class="muted">hover is the only zebra</span></div>
+            </section>
+
+            <!-- Notices / progress -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Notices and progress</div></div>
+              <div class="panel-body stack-2">
+                <div class="notice"><svg class="oi"><use href="#i-info"/></svg><div class="notice-text">Neutral notice for information that is not a fault.</div></div>
+                <div class="notice notice-pos"><svg class="oi"><use href="#i-check"/></svg><div class="notice-text"><b>Stop placed.</b> The position is protected until square-off.</div></div>
+                <div class="notice notice-warn"><svg class="oi"><use href="#i-triangle-alert"/></svg><div class="notice-text"><b>Broker session ends at 03:00 IST.</b> Reconnect after that to trade.</div></div>
+                <div class="notice notice-neg"><svg class="oi"><use href="#i-x"/></svg><div class="notice-text"><b>Order rejected by the broker.</b> It screened the script for MIS.</div></div>
+                <div class="stack-1" style="margin-top:var(--space-2)">
+                  <div class="between" style="font-size:var(--text-xs)"><span class="dim">Margin used</span><span class="num">38.1%</span></div>
+                  <div class="progress"><i class="info" style="width:38.1%"></i></div>
+                  <div class="between" style="font-size:var(--text-xs)"><span class="dim">Daily loss used</span><span class="num">25.6%</span></div>
+                  <div class="progress"><i class="warn" style="width:25.6%"></i></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Log + heat -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Log lines and heat</div></div>
+              <div class="panel-body flush">
+                <div class="logline log-line-info"><span class="t">10:42:18</span><span class="lvl">info</span><span>order placed · 75/75 filled</span></div>
+                <div class="logline log-line-success"><span class="t">10:42:19</span><span class="lvl">success</span><span>subscriptions restored · 42 symbols</span></div>
+                <div class="logline log-line-warn"><span class="t">10:42:20</span><span class="lvl">warn</span><span>within 0.2% of stop</span></div>
+                <div class="logline log-line-error"><span class="t">10:42:31</span><span class="lvl">error</span><span>broker rejected the order</span></div>
+              </div>
+              <div class="panel-body">
+                <div class="between" style="margin-bottom:var(--space-2)"><span class="muted" style="font-size:var(--text-xs)">OI heat scale</span><span class="muted" style="font-size:var(--text-2xs)">4 steps, one hue</span></div>
+                <div class="row" style="gap:var(--space-1)">
+                  <span class="heat heat-1 grow" style="text-align:center">heat-1</span>
+                  <span class="heat heat-2 grow" style="text-align:center">heat-2</span>
+                  <span class="heat heat-3 grow" style="text-align:center">heat-3</span>
+                  <span class="heat heat-4 grow" style="text-align:center">heat-4</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Empty -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Empty state</div></div>
+              <div class="panel-body">
+                <div class="empty">
+                  <span class="tile"><svg class="oi"><use href="#i-briefcase"/></svg></span>
+                  Nothing open. Place an order to start.
+                </div>
+              </div>
+            </section>
+
+            <!-- Density tokens -->
+            <section class="panel">
+              <div class="panel-head"><div class="panel-title">Density tokens</div></div>
+              <div class="panel-body">
+                <div class="tok-row"><code>--size-row</code><span class="push num">34px</span><span class="muted">27px compact</span></div>
+                <div class="tok-row"><code>--size-row-head</code><span class="push num">30px</span><span class="muted">25px compact</span></div>
+                <div class="tok-row"><code>--size-control</code><span class="push num">30px</span><span class="muted">26px compact</span></div>
+                <div class="tok-row"><code>--size-topbar</code><span class="push num">46px</span><span class="muted">fixed</span></div>
+                <div class="tok-row"><code>--size-rail</code><span class="push num">54px</span><span class="muted">hidden below 900px</span></div>
+              </div>
+            </section>
+
+            <!-- Icons -->
+            <section class="panel sg-span">
+              <div class="panel-head"><div class="panel-title">Icons</div><div class="panel-sub">inline sprite, one stroke weight</div></div>
+              <div class="panel-body">
+                <div class="icon-grid" id="sg-icons"></div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+
+      <nav class="rail" id="oa-rail" aria-label="Quick access"></nav>
+    </div>
+
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+    <script>
+      (function () {
+        const grid = document.getElementById("sg-icons");
+        if (grid) {
+          const ids = [...document.querySelectorAll("symbol")].map((s) => s.id.replace(/^i-/, ""));
+          grid.innerHTML = ids
+            .map((n) => `<div class="icon-cell"><svg class="oi"><use href="#i-${n}"/></svg><span>${n}</span></div>`)
+            .join("");
+        }
+        document.getElementById("sg-theme")?.addEventListener("click", () => document.getElementById("oa-theme")?.click());
+        document.getElementById("sg-mode")?.addEventListener("click", () => document.getElementById("oa-mode")?.click());
+        document.getElementById("sg-density")?.addEventListener("click", () => {
+          const on = !document.documentElement.classList.contains("compact");
+          document.documentElement.classList.toggle("compact", on);
+          localStorage.setItem("oa-d2-density", on ? "compact" : "roomy");
+          const sw = document.getElementById("oa-switch-density");
+          if (sw) sw.checked = on;
+        });
+      })();
+    </script>
+  </body>
+</html>

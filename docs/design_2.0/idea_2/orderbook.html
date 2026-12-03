@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Book · OpenAlgo Design 2.0 / Idea 2</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="orderbook" data-crumb="Order Book">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+
+    <div class="shell">
+      <header class="topbar" id="oa-topbar"></header>
+
+      <main class="viewport">
+        <div class="page fill">
+
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <h1 class="page-title">Order Book</h1>
+              <p class="muted" style="font-size:var(--text-sm);margin:var(--space-1) 0 0">Every order placed today, live from the broker session</p>
+            </div>
+            <div class="row-wrap">
+              <span class="badge badge-info"><span class="dot pulse"></span>2 open</span>
+              <span class="badge badge-pos"><span class="dot"></span>12 filled</span>
+              <span class="badge badge-warn"><span class="dot"></span>1 pending</span>
+              <span class="badge badge-neg"><span class="dot"></span>1 rejected</span>
+              <button class="btn"><svg class="oi"><use href="#i-refresh"/></svg>Refresh</button>
+              <button class="btn btn-primary"><svg class="oi"><use href="#i-plus"/></svg>New order</button>
+            </div>
+          </div>
+
+          <section class="panel fill">
+            <div class="panel-head">
+              <div class="panel-title"><svg class="oi"><use href="#i-list-ordered"/></svg>Today<span class="panel-sub">38 orders · 16 legs</span></div>
+              <div class="panel-tools">
+                <div class="dropdown">
+                  <button class="btn btn-sm" data-menu="#ob-cols" aria-haspopup="menu" aria-expanded="false"><svg class="oi"><use href="#i-layout-grid"/></svg>Columns</button>
+                  <div class="menu menu-right" id="ob-cols" role="menu" hidden>
+                    <button class="menu-item is-selected" role="menuitem" data-check>Symbol <svg class="oi check"><use href="#i-check"/></svg></button>
+                    <button class="menu-item is-selected" role="menuitem" data-check>Price <svg class="oi check"><use href="#i-check"/></svg></button>
+                    <button class="menu-item is-selected" role="menuitem" data-check>Filled quantity <svg class="oi check"><use href="#i-check"/></svg></button>
+                    <button class="menu-item is-selected" role="menuitem" data-check>Status <svg class="oi check"><use href="#i-check"/></svg></button>
+                    <button class="menu-item" role="menuitem" data-check>Order id <svg class="oi check"><use href="#i-check"/></svg></button>
+                    <div class="menu-sep"></div>
+                    <button class="menu-item" role="menuitem">Reset to default</button>
+                  </div>
+                </div>
+                <button class="btn btn-sm"><svg class="oi"><use href="#i-download"/></svg>Export</button>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <label class="search" style="flex:1 1 var(--size-menu-min);max-width:340px">
+                <svg class="oi"><use href="#i-search"/></svg>
+                <input type="search" placeholder="Search symbol or order id" aria-label="Search orders" />
+                <kbd style="font-size:var(--text-2xs);border:var(--bw-hairline) solid var(--line);border-radius:var(--radius-xs);padding:0 var(--space-1);color:var(--fg-faint)">/</kbd>
+              </label>
+              <div class="segmented">
+                <button class="seg is-on">All</button>
+                <button class="seg">Open</button>
+                <button class="seg">Filled</button>
+                <button class="seg">Rejected</button>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-sm" data-menu="#ob-side" aria-haspopup="menu" aria-expanded="false"><svg class="oi"><use href="#i-filter"/></svg>Filters</button>
+                <div class="menu" id="ob-side" role="menu" hidden data-multi>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Buy only</button>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>Sell only</button>
+                  <div class="menu-sep"></div>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>NSE</button>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>NFO</button>
+                  <button class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="box"><svg class="oi"><use href="#i-check"/></svg></span>MCX</button>
+                  <div class="menu-sep"></div>
+                  <button class="menu-item" role="menuitem" data-multi-clear>Clear all</button>
+                </div>
+              </div>
+              <span class="muted push" style="font-size:var(--text-xs)">Updated 10:42:18</span>
+            </div>
+
+            <div class="panel-body flush" style="flex:1 1 auto;min-height:0;overflow:auto">
+              <table class="tbl num">
+                <thead>
+                  <tr>
+                    <th>Time</th><th>Symbol</th><th>Exch</th><th class="c">Side</th><th>Type</th>
+                    <th>Product</th><th class="r">Qty</th><th class="r">Filled</th><th class="r">Price</th>
+                    <th class="r">Avg</th><th class="r">Status</th><th class="r">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="dim">10:42:18</td><td class="sym">NIFTY28NOV24500CE</td><td class="dim">NFO</td><td class="c pos">Buy</td><td>MARKET</td><td class="dim">MIS</td>
+                    <td class="r">75</td><td class="r">75</td><td class="r">—</td><td class="r">128.40</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:39:02</td><td class="sym">BANKNIFTY28NOV52000PE</td><td class="dim">NFO</td><td class="c neg">Sell</td><td>LIMIT</td><td class="dim">MIS</td>
+                    <td class="r">30</td><td class="r">0</td><td class="r">210.15</td><td class="r">—</td><td class="r"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td><td class="r"><button class="btn btn-sm btn-ghost">Modify</button></td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:31:44</td><td class="sym">RELIANCE</td><td class="dim">NSE</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">CNC</td>
+                    <td class="r">120</td><td class="r">120</td><td class="r">2,845.60</td><td class="r">2,845.60</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:28:10</td><td class="sym">TATAMOTORS</td><td class="dim">NSE</td><td class="c neg">Sell</td><td>SL-M</td><td class="dim">NRML</td>
+                    <td class="r">60</td><td class="r">0</td><td class="r">968.25</td><td class="r">—</td><td class="r"><span class="badge badge-warn"><span class="dot pulse"></span>Pending</span></td><td class="r"><button class="btn btn-sm btn-ghost">Cancel</button></td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:21:57</td><td class="sym">INFY</td><td class="dim">NSE</td><td class="c pos">Buy</td><td>MARKET</td><td class="dim">CNC</td>
+                    <td class="r">90</td><td class="r">0</td><td class="r">—</td><td class="r">—</td><td class="r"><span class="badge badge-neg">Rejected</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:15:03</td><td class="sym">HDFCBANK</td><td class="dim">NSE</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">CNC</td>
+                    <td class="r">40</td><td class="r">40</td><td class="r">1,648.00</td><td class="r">1,648.00</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:09:51</td><td class="sym">BANKNIFTY28NOV51500CE</td><td class="dim">NFO</td><td class="c neg">Sell</td><td>LIMIT</td><td class="dim">MIS</td>
+                    <td class="r">15</td><td class="r">0</td><td class="r">305.50</td><td class="r">—</td><td class="r"><span class="badge badge-info"><span class="dot pulse"></span>Open</span></td><td class="r"><button class="btn btn-sm btn-ghost">Modify</button></td>
+                  </tr>
+                  <tr>
+                    <td class="dim">10:04:39</td><td class="sym">CRUDEOIL18DECFUT</td><td class="dim">MCX</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">NRML</td>
+                    <td class="r">10</td><td class="r">10</td><td class="r">6,142.00</td><td class="r">6,140.50</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:58:12</td><td class="sym">SBIN</td><td class="dim">NSE</td><td class="c neg">Sell</td><td>MARKET</td><td class="dim">MIS</td>
+                    <td class="r">200</td><td class="r">200</td><td class="r">—</td><td class="r">812.45</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:47:55</td><td class="sym">NIFTY28NOV24200PE</td><td class="dim">NFO</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">MIS</td>
+                    <td class="r">75</td><td class="r">45</td><td class="r">96.30</td><td class="r">96.30</td><td class="r"><span class="badge badge-info">Partial</span></td><td class="r"><button class="btn btn-sm btn-ghost">Cancel</button></td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:32:20</td><td class="sym">TCS</td><td class="dim">NSE</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">CNC</td>
+                    <td class="r">25</td><td class="r">25</td><td class="r">4,102.00</td><td class="r">4,101.40</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:21:07</td><td class="sym">BANKNIFTY28NOV52500PE</td><td class="dim">NFO</td><td class="c neg">Sell</td><td>SL</td><td class="dim">MIS</td>
+                    <td class="r">30</td><td class="r">0</td><td class="r">248.80</td><td class="r">—</td><td class="r"><span class="badge badge-warn"><span class="dot pulse"></span>Pending</span></td><td class="r"><button class="btn btn-sm btn-ghost">Cancel</button></td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:17:43</td><td class="sym">VEDL25DEC292.5CE</td><td class="dim">NFO</td><td class="c pos">Buy</td><td>LIMIT</td><td class="dim">NRML</td>
+                    <td class="r">2,800</td><td class="r">2,800</td><td class="r">4.85</td><td class="r">4.85</td><td class="r"><span class="badge badge-pos">Filled</span></td><td class="r dim">—</td>
+                  </tr>
+                  <tr>
+                    <td class="dim">09:15:02</td><td class="sym">GOLD05DECFUT</td><td class="dim">MCX</td><td class="c neg">Sell</td><td>MARKET</td><td class="dim">NRML</td>
+                    <td class="r">1</td><td class="r">0</td><td class="r">—</td><td class="r">—</td><td class="r"><span class="badge badge-neg">Rejected</span></td><td class="r dim">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel-foot">
+              <span>Showing <b class="num">14</b> of <b class="num">38</b> orders · 1 rejected, 1 partial</span>
+              <div class="row">
+                <button class="btn btn-sm" disabled>Previous</button>
+                <span class="num" style="font-size:var(--text-xs)">1 / 3</span>
+                <button class="btn btn-sm">Next</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <nav class="rail" id="oa-rail" aria-label="Quick access"></nav>
+    </div>
+
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>

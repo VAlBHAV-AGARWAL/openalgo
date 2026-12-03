@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · OpenAlgo Design 2.0 / Idea 2</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="settings" data-crumb="Settings">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+
+    <div class="shell">
+      <header class="topbar" id="oa-topbar"></header>
+
+      <main class="viewport">
+        <div class="page">
+
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="muted" style="font-size:var(--text-sm);margin:var(--space-1) 0 0">
+                Reachable from the Settings menu in the header. This page is the full view.
+              </p>
+            </div>
+            <div class="row">
+              <button class="btn">Discard</button>
+              <button class="btn btn-primary">Save changes</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+
+            <aside class="settings-nav" aria-label="Settings sections">
+              <div class="panel">
+                <div class="panel-body flush" style="padding:var(--space-1)">
+                  <a class="ml" href="#appearance"><svg class="oi"><use href="#i-settings"/></svg><span class="ml-label">Appearance</span></a>
+                  <a class="ml" href="#broker"><svg class="oi"><use href="#i-key-round"/></svg><span class="ml-label">Broker and session</span></a>
+                  <a class="ml" href="#orders"><svg class="oi"><use href="#i-sliders"/></svg><span class="ml-label">Order defaults</span></a>
+                  <a class="ml" href="#risk"><svg class="oi"><use href="#i-target"/></svg><span class="ml-label">Risk limits</span></a>
+                  <a class="ml" href="#charges"><svg class="oi"><use href="#i-receipt-text"/></svg><span class="ml-label">Charges and brokerage</span></a>
+                  <a class="ml" href="#alerts"><svg class="oi"><use href="#i-send"/></svg><span class="ml-label">Notifications</span></a>
+                  <a class="ml" href="#api"><svg class="oi"><use href="#i-key-round"/></svg><span class="ml-label">API keys</span></a>
+                  <a class="ml" href="#data"><svg class="oi"><use href="#i-database"/></svg><span class="ml-label">Data and logs</span></a>
+                  <div class="rule"></div>
+                  <a class="ml is-danger" href="#danger"><svg class="oi"><use href="#i-triangle-alert"/></svg><span class="ml-label">Danger zone</span></a>
+                </div>
+              </div>
+            </aside>
+
+            <div class="sg-stack">
+
+              <section class="panel" id="appearance">
+                <div class="panel-head">
+                  <div class="panel-title">Appearance</div>
+                  <div class="panel-sub">the same switches live in the header menu</div>
+                </div>
+                <div class="panel-body stack-3">
+                  <div class="between" style="padding-bottom:var(--space-2);border-bottom:var(--bw-hairline) solid var(--line)">
+                    <div>
+                      <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Dark theme</div>
+                      <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Follows the canvas ramp; figures never sit on pure black.</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="set-theme-switch" aria-label="Dark theme" /><span class="track"></span><span class="knob"></span></label>
+                  </div>
+                  <div class="between" style="padding-bottom:var(--space-2);border-bottom:var(--bw-hairline) solid var(--line)">
+                    <div>
+                      <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Compact rows</div>
+                      <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Lowers row height and type one step. Fit more rows per screen.</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" id="set-density-switch" aria-label="Compact rows" /><span class="track"></span><span class="knob"></span></label>
+                  </div>
+                  <div class="between">
+                    <div>
+                      <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Number format</div>
+                      <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">How figures wrap above a lakh.</div>
+                    </div>
+                    <button class="select-trigger" style="width:190px">Cr / L suffix<svg class="oi"><use href="#i-chevron-down"/></svg></button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="broker">
+                <div class="panel-head">
+                  <div class="panel-title">Broker and session</div>
+                  <div class="panel-tools"><span class="badge badge-pos"><span class="dot"></span>Connected</span></div>
+                </div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field-label" for="broker-name">Broker</label>
+                      <button class="select-trigger" id="broker-name" style="width:100%">Zerodha<svg class="oi"><use href="#i-chevron-down"/></svg></button>
+                      <span class="field-hint">One broker per instance. Switching signs every device out.</span>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="client-id">Client ID</label>
+                      <input class="input" id="client-id" value="AB1234" />
+                      <span class="field-hint">As registered with the broker.</span>
+                    </div>
+                    <div class="field">
+                      <span class="field-label">Token</span>
+                      <div class="input row" style="gap:var(--space-2);color:var(--fg-dim)">
+                        <span class="dot pos"></span>Valid until 03:00 IST
+                      </div>
+                      <span class="field-hint">Brokers roll tokens daily at 03:00 IST.</span>
+                    </div>
+                    <div class="field">
+                      <span class="field-label">Actions</span>
+                      <div class="row" style="height:var(--size-control)">
+                        <button class="btn btn-sm">Reconnect</button>
+                        <button class="btn btn-sm btn--danger">Sign out</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="notice notice-info" style="margin-top:var(--space-3)">
+                    <svg class="oi"><use href="#i-info"/></svg>
+                    <div class="notice-text">A login from a second device uses the same broker session and does not end this one.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="orders">
+                <div class="panel-head">
+                  <div class="panel-title">Order defaults</div>
+                </div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field-label" for="def-product">Product</label>
+                      <button class="select-trigger" id="def-product" style="width:100%">MIS<svg class="oi"><use href="#i-chevron-down"/></svg></button>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="def-type">Price type</label>
+                      <button class="select-trigger" id="def-type" style="width:100%">MARKET<svg class="oi"><use href="#i-chevron-down"/></svg></button>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="def-lot">Quantity</label>
+                      <input class="input num" id="def-lot" value="1 lot" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="def-square">Auto square-off</label>
+                      <input class="input num" id="def-square" value="15:15 IST" />
+                      <span class="field-hint">Exchange aligned. Not earlier than the platform's own cut-off.</span>
+                    </div>
+                  </div>
+                  <div class="between" style="margin-top:var(--space-3);padding-top:var(--space-3);border-top:var(--bw-hairline) solid var(--line)">
+                    <div>
+                      <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Preview every order</div>
+                      <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Shows margin, charges and the resolved symbol before sending.</div>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked aria-label="Preview every order" /><span class="track"></span><span class="knob"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="risk">
+                <div class="panel-head">
+                  <div class="panel-title">Risk limits</div>
+                  <div class="panel-sub">one place; every surface reads it</div>
+                </div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field-label" for="max-loss">Max daily loss</label>
+                      <input class="input num" id="max-loss" value="25,000" />
+                      <span class="field-hint">Trading stops when realised plus unrealised reaches this.</span>
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="max-qty">Max quantity per order</label>
+                      <input class="input num" id="max-qty" value="1,800" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="trail">Trailing stop step</label>
+                      <input class="input num" id="trail" value="0.5%" />
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="slippage">Slippage guard</label>
+                      <input class="input num" id="slippage" value="0.25%" />
+                    </div>
+                  </div>
+                  <div class="notice notice-warn" style="margin-top:var(--space-3)">
+                    <svg class="oi"><use href="#i-triangle-alert"/></svg>
+                    <div class="notice-text"><b>A stop that cannot be placed leaves the run open.</b> The position stays managed and the platform keeps retrying.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="charges">
+                <div class="panel-head">
+                  <div class="panel-title">Charges and brokerage</div>
+                  <div class="panel-tools"><button class="btn btn-sm btn-ghost">Open calculator</button></div>
+                </div>
+                <div class="panel-body flush" style="overflow-x:auto">
+                  <table class="tbl num">
+                    <thead><tr><th>Segment</th><th class="r">Brokerage</th><th class="r">STT</th><th class="r">Exchange</th><th class="r">Stamp</th><th class="r">GST</th></tr></thead>
+                    <tbody>
+                      <tr><td class="sym">Equity intraday</td><td class="r">0.03%</td><td class="r">0.025%</td><td class="r">0.00325%</td><td class="r">0.003%</td><td class="r">18%</td></tr>
+                      <tr><td class="sym">Equity delivery</td><td class="r">0.10%</td><td class="r">0.1%</td><td class="r">0.00325%</td><td class="r">0.015%</td><td class="r">18%</td></tr>
+                      <tr><td class="sym">Options</td><td class="r">20 / order</td><td class="r">0.0625%</td><td class="r">0.03503%</td><td class="r">0.003%</td><td class="r">18%</td></tr>
+                      <tr><td class="sym">Futures</td><td class="r">0.03%</td><td class="r">0.0125%</td><td class="r">0.0019%</td><td class="r">0.002%</td><td class="r">18%</td></tr>
+                      <tr><td class="sym">Commodity</td><td class="r">0.03%</td><td class="r">0.01%</td><td class="r">0.0026%</td><td class="r">0.002%</td><td class="r">18%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="panel-foot"><span>Rounding follows a contract note: STT and stamp to the rupee, the rest to the paisa.</span></div>
+              </section>
+
+              <section class="panel" id="alerts">
+                <div class="panel-head">
+                  <div class="panel-title">Notifications</div>
+                </div>
+                <div class="panel-body flush">
+                  <div class="between" style="padding:var(--space-2) var(--space-3);border-bottom:var(--bw-hairline) solid var(--line)">
+                    <div><div style="font-size:var(--text-base)">Telegram</div><div class="muted" style="font-size:var(--text-xs)">Order and risk alerts to a chat</div></div>
+                    <div class="row"><span class="badge badge-warn"><span class="dot"></span>Not set up</span><button class="btn btn-sm">Set up</button></div>
+                  </div>
+                  <div class="between" style="padding:var(--space-2) var(--space-3);border-bottom:var(--bw-hairline) solid var(--line)">
+                    <div><div style="font-size:var(--text-base)">Browser</div><div class="muted" style="font-size:var(--text-xs)">Fills, rejections and stop warnings</div></div>
+                    <label class="switch"><input type="checkbox" checked aria-label="Browser notifications" /><span class="track"></span><span class="knob"></span></label>
+                  </div>
+                  <div class="between" style="padding:var(--space-2) var(--space-3)">
+                    <div><div style="font-size:var(--text-base)">Daily summary</div><div class="muted" style="font-size:var(--text-xs)">15:35 IST, after square-off</div></div>
+                    <label class="switch"><input type="checkbox" checked aria-label="Daily summary" /><span class="track"></span><span class="knob"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="api">
+                <div class="panel-head">
+                  <div class="panel-title">API keys</div>
+                  <div class="panel-tools"><button class="btn btn-sm">Generate key</button></div>
+                </div>
+                <div class="panel-body flush" style="overflow-x:auto">
+                  <table class="tbl">
+                    <thead><tr><th>Label</th><th>Key</th><th>Created</th><th class="r">Last used</th><th class="r"></th></tr></thead>
+                    <tbody>
+                      <tr><td class="sym">TradingView</td><td class="mono">a91c••••</td><td class="dim">12 Oct 2026</td><td class="r dim">2 min ago</td><td class="r"><button class="btn btn-sm btn-ghost">Revoke</button></td></tr>
+                      <tr><td class="sym">Python notebook</td><td class="mono">4f2e••••</td><td class="dim">03 Nov 2026</td><td class="r dim">1 day ago</td><td class="r"><button class="btn btn-sm btn-ghost">Revoke</button></td></tr>
+                      <tr><td class="sym">ChartInk</td><td class="mono">77bd••••</td><td class="dim">21 Sep 2026</td><td class="r dim">never</td><td class="r"><button class="btn btn-sm btn-ghost">Revoke</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="panel-foot"><span>Keys are shown once. A secret is never read back, only whether it is set.</span></div>
+              </section>
+
+              <section class="panel" id="data">
+                <div class="panel-head">
+                  <div class="panel-title">Data and logs</div>
+                </div>
+                <div class="panel-body">
+                  <dl class="kv-list">
+                    <div class="kv"><dt>Master contract</dt><dd class="pos">Ready · 114,204 symbols</dd></div>
+                    <div class="kv"><dt>Historify</dt><dd class="num">42 symbols · 3.2 MB today</dd></div>
+                    <div class="kv"><dt>Error log</dt><dd class="num">4 entries</dd></div>
+                    <div class="kv"><dt>Disk used</dt><dd class="num">1.8 GB / 20 GB</dd></div>
+                  </dl>
+                  <div class="row" style="margin-top:var(--space-3)">
+                    <button class="btn btn-sm"><svg class="oi"><use href="#i-download"/></svg>Download logs</button>
+                    <button class="btn btn-sm">Rebuild master contract</button>
+                    <a class="btn btn-sm btn-ghost" href="logs.html">Open live logs</a>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="danger">
+                <div class="panel-head">
+                  <div class="panel-title" style="color:var(--neg)">Danger zone</div>
+                </div>
+                <div class="panel-body between" style="flex-wrap:wrap;gap:var(--space-3)">
+                  <div>
+                    <div style="font-size:var(--text-base);font-weight:var(--fw-semibold)">Reset instance</div>
+                    <div class="muted" style="font-size:var(--text-xs);margin-top:var(--space-0-5)">Clears sandbox data and caches. Live positions are not touched.</div>
+                  </div>
+                  <button class="btn btn--danger">Reset instance</button>
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <nav class="rail" id="oa-rail" aria-label="Quick access"></nav>
+    </div>
+
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+    <script>
+      // The two appearance switches are the header's switches, mirrored.
+      (function () {
+        const root = document.documentElement;
+        const t = document.getElementById("set-theme-switch");
+        const d = document.getElementById("set-density-switch");
+        if (t) {
+          t.checked = root.classList.contains("dark");
+          t.addEventListener("change", () => {
+            root.classList.toggle("dark", t.checked);
+            localStorage.setItem("oa-d2-theme", t.checked ? "dark" : "light");
+            const sw = document.getElementById("oa-switch-theme");
+            if (sw) sw.checked = t.checked;
+            const u = document.querySelector("#oa-theme use");
+            if (u) u.setAttribute("href", t.checked ? "#i-sun" : "#i-moon");
+          });
+        }
+        if (d) {
+          d.checked = root.classList.contains("compact");
+          d.addEventListener("change", () => {
+            root.classList.toggle("compact", d.checked);
+            localStorage.setItem("oa-d2-density", d.checked ? "compact" : "roomy");
+            const sw = document.getElementById("oa-switch-density");
+            if (sw) sw.checked = d.checked;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

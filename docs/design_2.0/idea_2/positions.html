@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Positions · OpenAlgo Design 2.0 / Idea 2</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body data-page="positions" data-crumb="Positions">
+    <div class="backdrop-layer"></div>
+    <div class="grain-layer"></div>
+
+    <div class="shell">
+      <header class="topbar" id="oa-topbar"></header>
+
+      <main class="viewport">
+        <div class="page">
+
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+            <div>
+              <h1 class="page-title">Positions</h1>
+              <p class="muted" style="font-size:var(--text-sm);margin:var(--space-1) 0 0">Net open positions with live mark-to-market</p>
+            </div>
+            <div class="row-wrap">
+              <span class="led"><span class="dot pos pulse"></span>Live prices</span>
+              <span class="badge">Auto square-off 15:15 IST</span>
+              <button class="btn">Square off all</button>
+            </div>
+          </div>
+
+          <section class="statbar">
+            <div class="stat">
+              <span class="stat-label">Total P&amp;L</span>
+              <div class="stat-value pos">+9,265.50</div>
+              <div class="stat-meta"><span class="badge badge-pos"><svg class="oi"><use href="#i-arrow-up-right"/></svg>+3.42%</span><span class="muted">on exposure</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Day M2M</span>
+              <div class="stat-value pos">+4,120.00</div>
+              <div class="stat-meta"><span class="muted">since 09:15</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Exposure</span>
+              <div class="stat-value">6.10<span class="stat-unit">L</span></div>
+              <div class="stat-meta"><span class="muted">notional, both sides</span></div>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Margin used</span>
+              <div class="stat-value info">38.1<span class="stat-unit">%</span></div>
+              <div class="progress" style="margin-top:var(--space-2)"><i class="info" style="width:38.1%"></i></div>
+            </div>
+          </section>
+
+          <div class="split">
+
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title"><svg class="oi"><use href="#i-briefcase"/></svg>Open positions<span class="panel-sub">5 legs · NFO, NSE and MCX</span></div>
+                <div class="panel-tools">
+                  <div class="segmented">
+                    <button class="seg is-on">All</button>
+                    <button class="seg">F&amp;O</button>
+                    <button class="seg">Equity</button>
+                  </div>
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-icon" data-menu="#pos-more" aria-haspopup="menu" aria-expanded="false" aria-label="More"><svg class="oi"><use href="#i-more-horizontal"/></svg></button>
+                    <div class="menu menu-right" id="pos-more" role="menu" hidden>
+                      <button class="menu-item" role="menuitem">Convert to delivery</button>
+                      <button class="menu-item" role="menuitem">Add stop for all</button>
+                      <div class="menu-sep"></div>
+                      <button class="menu-item" role="menuitem" style="color:var(--neg)">Square off all</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-body flush" style="overflow-x:auto">
+                <table class="tbl num">
+                  <thead>
+                    <tr>
+                      <th>Symbol</th><th>Product</th><th class="r">Qty</th><th class="r">Avg</th><th class="r">LTP</th>
+                      <th class="r">P&amp;L</th><th class="r">Chg %</th><th class="r">Stop</th><th class="r"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="sym">NIFTY28NOV24500CE</td><td class="dim">MIS</td><td class="r">75</td>
+                      <td class="r">128.40</td><td class="r">141.20</td><td class="r pos">+960.00</td><td class="r pos">+9.97%</td>
+                      <td class="r"><span class="badge badge-info">118.00</span></td>
+                      <td class="r"><button class="btn btn-sm btn-ghost">Exit</button></td>
+                    </tr>
+                    <tr>
+                      <td class="sym">BANKNIFTY28NOV52000PE</td><td class="dim">MIS</td><td class="r">-30</td>
+                      <td class="r">210.15</td><td class="r">188.40</td><td class="r pos">+652.50</td><td class="r pos">+10.35%</td>
+                      <td class="r"><span class="badge badge-info">T 175</span></td>
+                      <td class="r"><button class="btn btn-sm btn-ghost">Exit</button></td>
+                    </tr>
+                    <tr>
+                      <td class="sym">RELIANCE</td><td class="dim">CNC</td><td class="r">120</td>
+                      <td class="r">2,845.60</td><td class="r">2,812.30</td><td class="r neg">-3,996.00</td><td class="r neg">-1.17%</td>
+                      <td class="r"><span class="badge badge-warn">near</span></td>
+                      <td class="r"><button class="btn btn-sm btn-ghost">Exit</button></td>
+                    </tr>
+                    <tr>
+                      <td class="sym">TATAMOTORS</td><td class="dim">NRML</td><td class="r">-60</td>
+                      <td class="r">968.25</td><td class="r">954.10</td><td class="r pos">+849.00</td><td class="r pos">+1.46%</td>
+                      <td class="r"><span class="badge">trailing</span></td>
+                      <td class="r"><button class="btn btn-sm btn-ghost">Exit</button></td>
+                    </tr>
+                    <tr>
+                      <td class="sym">HDFCBANK</td><td class="dim">CNC</td><td class="r">40</td>
+                      <td class="r">1,648.00</td><td class="r">1,672.35</td><td class="r pos">+974.00</td><td class="r pos">+1.48%</td>
+                      <td class="r"><span class="badge badge-info">1,610</span></td>
+                      <td class="r"><button class="btn btn-sm btn-ghost">Exit</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="panel-foot">
+                <span>Net <b class="num pos">+9,265.50</b> · charges <b class="num">−1,204.10</b> · net <b class="num pos">+8,061.40</b></span>
+                <span class="led"><span class="dot pos pulse"></span>streaming</span>
+              </div>
+            </section>
+
+            <div class="sg-stack">
+              <section class="panel">
+                <div class="panel-head">
+                  <div class="panel-title">P&amp;L by leg</div>
+                  <div class="panel-tools"><span class="muted" style="font-size:var(--text-xs)">intraday</span></div>
+                </div>
+                <div class="panel-body stack-3">
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">NIFTY 24500 CE</span><span class="num pos">+960.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1)"><i class="pos" style="width:62%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">BANKNIFTY 52000 PE</span><span class="num pos">+652.50</span></div>
+                    <div class="progress" style="margin-top:var(--space-1)"><i class="pos" style="width:41%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">RELIANCE</span><span class="num neg">-3,996.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1)"><i class="neg" style="width:88%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">TATAMOTORS</span><span class="num pos">+849.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1)"><i class="pos" style="width:54%"></i></div>
+                  </div>
+                  <div>
+                    <div class="between" style="font-size:var(--text-xs)"><span class="dim">HDFCBANK</span><span class="num pos">+974.00</span></div>
+                    <div class="progress" style="margin-top:var(--space-1)"><i class="pos" style="width:58%"></i></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div class="panel-title">Protection</div>
+                  <div class="panel-tools"><button class="btn btn-sm btn-ghost">Edit</button></div>
+                </div>
+                <div class="panel-body">
+                  <dl class="kv-list">
+                    <div class="kv"><dt>Stops set</dt><dd class="pos">5 / 5</dd></div>
+                    <div class="kv"><dt>Nearest stop</dt><dd class="warn">RELIANCE</dd></div>
+                    <div class="kv"><dt>Max daily loss</dt><dd class="num">25,000</dd></div>
+                    <div class="kv"><dt>Loss used</dt><dd class="num">6,410</dd></div>
+                    <div class="kv"><dt>Square-off</dt><dd class="num">15:15 IST</dd></div>
+                  </dl>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">Exit plan</div>
+              <div class="panel-sub">what happens to each leg if you stop watching</div>
+              <div class="panel-tools"><span class="badge badge-info">3 automated · 2 manual</span></div>
+            </div>
+            <div class="panel-body flush" style="overflow-x:auto">
+              <table class="tbl num">
+                <thead><tr><th>Leg</th><th>Rule</th><th class="r">Trigger</th><th class="r">Current</th><th class="r">Distance</th><th class="r">Source</th></tr></thead>
+                <tbody>
+                  <tr><td class="sym">NIFTY 24500 CE</td><td>Stop loss</td><td class="r">118.00</td><td class="r">141.20</td><td class="r">-16.4%</td><td class="r dim">strategy</td></tr>
+                  <tr><td class="sym">BANKNIFTY 52000 PE</td><td>Target</td><td class="r">175.00</td><td class="r">188.40</td><td class="r">-7.1%</td><td class="r dim">strategy</td></tr>
+                  <tr><td class="sym">TATAMOTORS</td><td>Trailing stop</td><td class="r">966.80</td><td class="r">954.10</td><td class="r">+1.3%</td><td class="r dim">strategy</td></tr>
+                  <tr><td class="sym">RELIANCE</td><td>Stop loss</td><td class="r">2,806.00</td><td class="r">2,812.30</td><td class="r">+0.2%</td><td class="r dim">manual</td></tr>
+                  <tr><td class="sym">HDFCBANK</td><td>Stop loss</td><td class="r">1,610.00</td><td class="r">1,672.35</td><td class="r">-3.9%</td><td class="r dim">manual</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <nav class="rail" id="oa-rail" aria-label="Quick access"></nav>
+    </div>
+
+    <script src="./sprite.js"></script>
+    <script src="./shell.js"></script>
+  </body>
+</html>
